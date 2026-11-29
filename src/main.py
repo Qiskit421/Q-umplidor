@@ -512,6 +512,16 @@ def ejecutar_de_cola(id_trabajo, trabajo):
             condicion_cola.notify_all()          # se liberó un lugar
 
 
+def ruta_visible(ruta):
+    """Ruta para mostrar en queue: relativa al repositorio si está dentro y
+    absoluta si no (Q_DIRECTORIO_DATOS puede estar en otra carpeta, RF-16)."""
+    raiz = Path(__file__).resolve().parent.parent
+    try:
+        return str(ruta.relative_to(raiz))
+    except ValueError:
+        return str(ruta)
+
+
 def mostrar_cola():
     """Muestra los trabajos registrados en la cola."""
     if not trabajos_cola:
@@ -549,7 +559,7 @@ def mostrar_cola():
         if trabajo.get("es_cola") and comando_mostrado.startswith("queue "):
             comando_mostrado = comando_mostrado[len("queue "):]
         print(
-            f"{id_trabajo:<5} {estados.estado_cliente(trabajo['estado']):<12} {str(ruta_out.relative_to(Path(__file__).resolve().parent.parent)):<36} "
+            f"{id_trabajo:<5} {estados.estado_cliente(trabajo['estado']):<12} {ruta_visible(ruta_out):<36} "
             f"{codigo_texto:<9} {tiempo_texto:<20} {comando_mostrado}"
         )
 
