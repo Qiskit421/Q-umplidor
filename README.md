@@ -28,16 +28,17 @@ La cola admite un límite configurable de concurrencia y permite cancelar trabaj
 git clone https://github.com/Qiskit421/Q-umplidor.git
 cd Q-umplidor
 ./construir.sh
-./construir.sh --completo
+bash validar.sh
 ```
 
-`./construir.sh` revisa el entorno y ejecuta las pruebas unitarias. La opción `--completo` también ejecuta las pruebas automatizadas de consola y red. Para usarla, cierra Q-umplidor y deja libre el puerto TCP `5000`.
+`./construir.sh` revisa el entorno y ejecuta las pruebas unitarias. `bash validar.sh` ejecuta **todas** las pruebas automatizadas (consola, cola, recuperación, red, protocolo, múltiples clientes y acceso) y deja el resultado PASS/FAIL de cada caso en `verif/results/FINAL-<fecha>/resumen.md`. Para usarlo, cierra Q-umplidor y deja libres los puertos TCP `5000` y `5100`. (`./construir.sh --completo` sigue disponible como comprobación intermedia.)
 
 | Para | Comando |
 |---|---|
 | Consola local | `python3 src/main.py` |
 | Servidor de red | `python3 src/servidor.py` |
-| Cliente remoto | `python3 src/cliente.py` o `python3 src/cliente.py <ip>` |
+| Cliente remoto | `python3 src/cliente.py`, `python3 src/cliente.py <ip>` o `python3 src/cliente.py <ip>:<puerto>` |
+| Servidor para la LAN o la VPN | `Q_INTERFAZ=<ip-lan-o-vpn> Q_REDES_PERMITIDAS=<red>/24,127.0.0.1/32 python3 src/servidor.py` ([guía de usuario](docs/user-guide/guia-de-usuario.md#uso-por-red-servidor-cliente-y-acceso-lan-o-vpn)) |
 
 **Prueba local.** Abre la consola, ejecuta `queue sleep 30` y usa `queue` para consultar el trabajo. Puedes cancelarlo con `queue cancelar <id>`.
 
@@ -122,7 +123,7 @@ El proyecto se desarrolló en tres etapas. Primero se implementó la ejecución 
 
 ### 🔸 Verificación
 
-La [matriz de trazabilidad](verif/verification-plan/matriz-trazabilidad.md) relaciona los requisitos con su implementación y sus pruebas. Los resultados de consola, cola y red se documentan en [verif/results/](verif/results/).
+El [plan de verificación](verif/verification-plan/plan-de-verificacion.md) define los niveles de prueba, los criterios PASS/FAIL y las demostraciones finales. La [matriz de trazabilidad](verif/verification-plan/matriz-trazabilidad.md) relaciona los requisitos con su implementación y sus pruebas, y los [resultados finales](verif/results/resultados-finales.md) muestran el PASS/FAIL de cada caso. Los [defectos y limitaciones conocidos](docs/Versions/defectos-y-limitaciones.md) y el [índice de ADR](docs/decisions/README.md) completan la entrega. El protocolo de red está especificado en [Protocolo.md](docs/technical-guide/Protocolo.md) (versión 1.0). Los resultados de consola, cola y red se documentan en [verif/results/](verif/results/).
 
 La [evidencia de operación local y remota](verif/results/Evidencia-de-operacion-local-y-remota.md) muestra el arranque del servidor, su descubrimiento desde el cliente, el envío de un trabajo por red y la consulta del mismo trabajo desde la consola local.
 

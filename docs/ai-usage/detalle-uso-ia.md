@@ -209,3 +209,28 @@ Cada entrada responde seis cosas, como pide el estándar del cliente (doc. 04): 
 - **Cambios aplicados (deficiencias encontradas):** (1) la versión anterior de la guía describía `lanzar_o_encolar` y un límite que aplicaba a todos los trabajos; el código actual tiene dos tipos de trabajo (de afuera y de la cola) y solo la cola cuenta para el límite, se persiste y tiene bitácora. (2) Los duplicados estaban citados como RF-26 y son RF-27; RF-26 es la doble cancelación. (3) pyflakes marcó dos f-strings sin valores en `escalamiento.py`; se quitó la `f` sin cambiar el comportamiento. (4) Al probar `--completo`, la prueba de red reemplazó la evidencia ya guardada del mismo día; se documentó en `Construccion.md`. (5) La guía decía que los trabajos no reciben Ctrl+C; solo es cierto para los de la cola.
 - **Prueba agregada:** `verif/test-cases/test_protocolo.py` (12 pruebas) y `construir.sh` como comando único (RNF-20).
 - **Aprendizaje:** documentar obliga a leer el código actual y no el que uno recuerda: varias partes habían cambiado desde el Avance 02. Además, al escribir la sección de amenazas salieron dos requisitos sin implementar: RF-20 (lista de redes permitidas) y RNF-32 (versión del protocolo).
+
+## IA-019 — Protocolo versionado, múltiples clientes, acceso y validación final
+
+- **Integrante:** Ruy Valle
+- **Objetivo:** cubrir mi parte de la entrega final. Código: protocolo documentado y versionado (RNF-32), soporte para múltiples clientes (RF-23, RNF-29) y restricción de acceso a localhost, LAN o VPN (RF-20, RNF-12, RNF-13). Documentación: ADR completos, plan de verificación, script de validación, resultados finales PASS/FAIL y defectos y limitaciones.
+- **Resultado recibido:**
+  - Primero, una auditoría de `main` (f22b4df). `construir.sh --completo` daba FAIL en TC-036/037, `prueba_avance02_ruy.py` se detenía con `KeyError` y `prueba_cola.sh` daba FAIL.
+  - Pruebas manuales que mostraron cuatro defectos: el cliente perdía la conexión con salidas de más de 64 KiB; decía "Clave incorrecta" al ser rechazado por límite de clientes; `100.64.0.0/10` (Tailscale) impedía arrancar; `queue` tumbaba la consola con `Q_DIRECTORIO_DATOS` fuera del repositorio.
+  - Después: el protocolo `q-umplidor` 1.0 (saludo del servidor con versión, `version` obligatoria, campo `codigo`, `cerrar` en todo cierre, límites de 64 KiB y 1 MiB), `Q_MAX_CLIENTES`, el rango de VPN, la validación de `Q_INTERFAZ` y la búsqueda UDP acotada; `prueba_protocolo_acceso.py` (TC-038 a TC-055), dos módulos de pruebas unitarias, `validar.py`/`validar.sh`, ADR-0011/0012/0013, `Protocolo.md`, el plan de verificación y el documento de defectos y limitaciones.
+- **Revisión realizada:**
+  - Se corrió `bash validar.sh` en un clon limpio: 56 casos PASS.
+  - Para comprobar que las pruebas nuevas detectan fallas, se metieron cuatro errores a propósito: quitar el límite de clientes, poner el `sleep` remoto bajo el candado global, quitar el rango de VPN y quitar la revisión de versión. TC-047, TC-048, TC-054 y TC-040/041 pasaron a FAIL.
+  - Se probó el cliente real a mano: clave incorrecta, salida de 2 MB e `IP:PUERTO`.
+- **Cambios aplicados (deficiencias encontradas):**
+  1. La primera versión de `Conexion.cerrada()` en la prueba tomaba un tiempo agotado como "cerrada"; se separó `socket.timeout` de los demás errores.
+  2. TC-020 a TC-027 daban FAIL falso por el archivo `q-umplidor.lock`, que debe quedar abierto; se excluyó de la comprobación de archivos abiertos.
+  3. `validar.py` cortaba los títulos con ":" y no leía las pruebas unitarias con docstring; se corrigieron las expresiones regulares.
+  4. Se descartó aceptar clientes sin versión como si fueran 1.0: dejaba la versión como opcional y no resolvía el RST de los rechazos. Se eligió el saludo del servidor (ADR-0011).
+- **Prueba agregada:** TC-038 a TC-055 (`prueba_protocolo_acceso.py`), `test_protocolo_version.py` (14), `test_alcance_red.py` (9); TC-020 a TC-027, TC-005, TC-016, TC-036 y TC-037 actualizados.
+- **Pendiente de mi revisión personal antes de la entrega:** releer `protocolo.py`, `servidor.py` (`atender_cliente`, `rechazar`) y `control_acceso.py` para poder explicar cada decisión en la revisión técnica; ejecutar el guion M-01 con dos computadoras.
+- **Aprendizaje:**
+  - Integrar ramas rompe pruebas que nadie vuelve a correr. Un solo script de validación sobre `main` las detectó todas el mismo día.
+  - En TCP, si el servidor cierra con datos sin leer, se manda un RST que puede borrar el último aviso. Por eso conviene que el servidor hable primero.
+  - Un rango que Python no marca como privado (RFC 6598) no es lo mismo que "público".
+

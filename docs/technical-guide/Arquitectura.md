@@ -162,25 +162,28 @@ Los cuatro últimos son finales. Una sola función, `estados.estado_final()`, de
 
 ## 5. Protocolo de red
 
-Responsables: Diego (servidor y cliente remoto, PR #157), Oscar (mensajes fragmentados y desconexiones, PR #160).
+Responsables: Diego (servidor y cliente remoto, PR #157), Oscar (mensajes fragmentados y desconexiones, PR #160), Marlene (control de acceso, salud y cierre, PR #165), Ruy (protocolo versionado 1.0, múltiples clientes y alcance de red: ADR-0011, ADR-0012, ADR-0013).
+
+> **La especificación completa y vigente es [Protocolo.md](Protocolo.md) (protocolo `q-umplidor` 1.0).** Esta sección resume cómo está construido.
 
 | Puerto | Protocolo | Uso |
 |---|---|---|
-| 5000 | TCP | Conexión de los clientes |
-| 5001 | UDP | Búsqueda: el cliente envía `Q-UMPLIDOR?` por difusión y el servidor responde `{"puerto": 5000, "nombre": "<host>"}` |
+| 5000 (`Q_PUERTO`) | TCP | Conexión de los clientes |
+| 5001 | UDP | Búsqueda: el cliente envía `Q-UMPLIDOR?` por difusión y el servidor responde `{"puerto": 5000, "nombre": "<host>", "version": "1.0"}`; escucha en la misma interfaz que el TCP |
 
 ### 5.1 Formato de los mensajes (RF-21, RNF-24)
 
-Cada mensaje es **un objeto JSON en UTF-8 terminado en `\n`**, de 64 KiB como máximo (`protocolo.MAX_MENSAJE`).
+Cada mensaje es **un objeto JSON en UTF-8 terminado en `\n`**: 64 KiB como máximo por petición (`protocolo.MAX_PETICION`) y 1 MiB por respuesta (`MAX_RESPUESTA`; una `salida` más grande se recorta con aviso y `"recortada": true`).
 
 | Sentido | Mensaje |
 |---|---|
-| cliente → servidor | `{"clave": "123456"}` y después `{"comando": "queue sleep 5"}` |
-| servidor → cliente | `{"ok": true, "servidor": "<host>"}` / `{"ok": false, "mensaje": "clave incorrecta"}` |
+| servidor → cliente | Saludo: `{"protocolo": "q-umplidor", "version": "1.0", "servidor": "<host>"}` (o, si rechaza la conexión, `{"codigo": "IP_NO_PERMITIDA"/"MAX_CLIENTES", "error": ..., "cerrar": true}`) |
+| cliente → servidor | `{"version": "1.0", "clave": "123456"}` y después `{"comando": "queue sleep 5"}` |
+| servidor → cliente | `{"ok": true, "version": "1.0", "servidor": "<host>"}` / `{"ok": false, "codigo": "CLAVE_INCORRECTA", "error": "clave incorrecta", "intentos_restantes": 2}` |
 | servidor → cliente | `{"salida": "ID: [1] agregado a la cola\n"}`: lo que el comando imprimió |
-| servidor → cliente | `{"error": "motivo", "cerrar": true}`: aviso justo antes de que el servidor cierre la conexión |
+| servidor → cliente | `{"codigo": "...", "error": "motivo", "cerrar": true}`: aviso justo antes de que el servidor cierre la conexión |
 
-Flujo: conectar → hasta 3 intentos de clave (con 1 s de espera tras cada error) → comandos y respuestas, uno a la vez → `salir` o cierre.
+Flujo: conectar → saludo del servidor → versión y clave (la versión MAYOR debe coincidir; hasta 3 intentos de clave con 1 s de espera tras cada error) → comandos y respuestas, uno a la vez → `salir` o cierre. Códigos de error y reglas de versión: [Protocolo.md](Protocolo.md) §5 y §6.
 
 **Mensajes fragmentados.** TCP entrega un flujo de bytes, no mensajes. Un `recv()` puede traer medio mensaje, un mensaje y el principio del siguiente, o varios mensajes. `LectorMensajes` guarda los bytes en `pendiente`. Cada `leer()` busca el primer `\n`: si está, corta ahí, decodifica ese mensaje y deja el resto para la siguiente llamada; si no está, vuelve a llamar a `recv()`. Para enviar se usa `sendall()`, que repite el envío hasta mandar todos los bytes aunque el sistema operativo acepte solo una parte en cada llamada.
 
@@ -300,8 +303,13 @@ Variables de entorno, leídas una vez al arrancar (por ejemplo `Q_LIMITE_CONCURR
 | `Q_GRACIA_SIGTERM` | 2 s | número ≥ 0.1 | Espera entre SIGTERM y SIGKILL | `escalamiento.py`, ADR-0007 |
 | `Q_TIEMPO_MAXIMO` | 0 | número ≥ 0 (0 = sin límite) | Tiempo máximo de un trabajo de la cola | `escalamiento.py`, ADR-0007 |
 | `Q_INACTIVIDAD` | 300 s | entero ≥ 1 | Segundos sin mensajes antes de desconectar a un cliente | `servidor.py` |
+| `Q_PUERTO` | 5000 | entero 1024–65535 | Puerto TCP del servidor (el cliente acepta `IP:PUERTO` o `Q_PUERTO`) | `servidor.py`, `cliente.py` |
+| `Q_INTERFAZ` | `127.0.0.1` | IPv4 de loopback, privada, de VPN (`100.64.0.0/10`) o `0.0.0.0`; una pública no arranca | Dónde escucha el servidor (TCP y búsqueda UDP) | `control_acceso.py`, ADR-0013 |
+| `Q_REDES_PERMITIDAS` | `127.0.0.1/32,::1/128` | redes de loopback, privadas o de VPN separadas por comas; una pública no arranca | Desde dónde se aceptan clientes | `control_acceso.py`, ADR-0008, ADR-0013 |
+| `Q_MAX_CLIENTES` | 5 | entero 1–100 | Clientes conectados a la vez; el siguiente recibe `MAX_CLIENTES` | `servidor.py`, ADR-0012 |
+| `Q_DIRECTORIO_DATOS` | `data/` junto a `src/` | carpeta en la que se pueda escribir | Dónde se guardan `trabajos.json`, `events.jsonl` y las salidas | `configuracion.py` |
 
-Fijo en el código: puerto TCP 5000, puerto UDP 5001, 3 intentos de clave, 64 KiB por mensaje, carpeta `data/` junto a `src/`.
+Fijo en el código: puerto UDP 5001, 3 intentos de clave, 30 s para autenticarse, 64 KiB por petición y 1 MiB por respuesta, versión del protocolo 1.0.
 
 ## 10. Amenazas y límites conocidos
 
@@ -310,15 +318,15 @@ Fijo en el código: puerto TCP 5000, puerto UDP 5001, 3 intentos de clave, 64 Ki
 | Ejecución de comandos | `queue` ejecuta lo que se le pida con `/bin/bash`, con los permisos del usuario que corre Q-umplidor. Es el propósito del sistema. | Quien tenga la clave puede ejecutar cualquier comando. No correr Q-umplidor como root. |
 | Autenticación | Clave de 6 dígitos al azar (`secrets`), nueva en cada arranque, 3 intentos por conexión con 1 s de espera tras cada error. | Un atacante puede abrir muchas conexiones y probar claves; no hay bloqueo por IP. |
 | Cifrado | TCP en texto plano: la clave y los comandos viajan sin cifrar. | Usar solo dentro de una LAN de confianza o una VPN, como pide el alcance. TLS (`ssl`) sería el siguiente paso. |
-| Restricción de red (RF-20) | El servidor escucha en `0.0.0.0` y **no filtra por dirección**: acepta conexiones de cualquier IP que llegue al puerto. | Pendiente: lista de redes permitidas (por ejemplo, solo redes privadas con `ipaddress.is_private`) y rechazo registrado en la bitácora. |
+| Restricción de red (RF-20) | Escucha en `127.0.0.1` por defecto; `Q_REDES_PERMITIDAS` filtra por IP antes de leer nada y solo admite localhost, redes privadas y VPN `100.64.0.0/10`; `Q_INTERFAZ` no puede ser pública (ADR-0008, ADR-0013). | Resuelto: TC-050 a TC-055. Riesgo residual: suplantación de IP dentro de la red permitida (lo cubre la clave). |
 | Un solo usuario | Todos los clientes comparten la misma cola y ven todos los trabajos. | No hay usuarios ni permisos por trabajo. |
-| Conexiones simultáneas | Un hilo por cliente, sin máximo. | Muchas conexiones abiertas consumen hilos hasta que `Q_INACTIVIDAD` las cierra. RNF-29 pide rechazo explícito también al llegar al límite de clientes: pendiente. |
-| Versión del protocolo (RNF-32) | Los mensajes no llevan número de versión. | Pendiente: un campo `"version"` en el primer mensaje y rechazo explícito si no coincide. |
+| Conexiones simultáneas | Un hilo por cliente, hasta `Q_MAX_CLIENTES` (5); el siguiente recibe `MAX_CLIENTES` y se registra `ACCESS_DENIED` (ADR-0012). | Resuelto: TC-045 a TC-049. Una conexión sin autenticar ocupa su lugar hasta 30 s. |
+| Versión del protocolo (RNF-32) | Protocolo `q-umplidor` 1.0: saludo con versión y `version` obligatoria en la autenticación; otra MAYOR se rechaza con `VERSION_INCOMPATIBLE` (ADR-0011). | Resuelto: TC-038 a TC-041. |
 | Trabajos de afuera | No se guardan, no tienen salida capturada ni grupo propio y no cuentan para el límite. | Un `ejecutar` que lance hijos puede dejarlos huérfanos al cancelarlo; usar `queue` para eso. |
 | Salidas en disco | `.out`/`.err` crecen sin límite. | `queue clear` borra los de trabajos terminados. |
 | Sistema operativo | Diseñado para Linux / WSL. En Windows arranca, pero sin señales ni `/proc` (usa Job Objects). | Las pruebas formales se corren en Linux / WSL. |
 | `kill -9` a Q-umplidor | No hay cierre ordenado; los trabajos de afuera quedan sin dueño. | Los de la cola se recuperan al reiniciar (sección 6); los de afuera, no. |
-| Scripts de prueba viejos | `prueba_cola.sh` (TC-005) y `prueba_avance02_ruy.py` (TC-020) no se han actualizado al cambio de `cancelar`/`queue cancelar`. | Ver [Construccion.md](Construccion.md#6-pruebas). |
+| Scripts de prueba viejos | Actualizados en la entrega final: `prueba_cola.sh` y `prueba_avance02_ruy.py` usan `queue`/`queue cancelar` y datos temporales. | Todo se corre con `bash validar.sh` ([plan de verificación](../../verif/verification-plan/plan-de-verificacion.md)). |
 
 ## 11. Decisiones relacionadas
 
@@ -331,7 +339,13 @@ Fijo en el código: puerto TCP 5000, puerto UDP 5001, 3 intentos de clave, 64 Ki
 | [ADR-0005](../decisions/ADR-0005.md) | JSON con escritura atómica | Aceptado |
 | [ADR-0006](../decisions/ADR-0006.md) | Recuperación al reiniciar y cierre ordenado | Aceptado |
 | [ADR-0007](../decisions/ADR-0007.md) | Cancelación con escalamiento SIGTERM → SIGKILL | Aceptado |
+| [ADR-0008](../decisions/ADR-0008.md) | Control de acceso por red permitida y validación de solicitudes | Aceptado |
+| [ADR-0009](../decisions/ADR-0009.md) | Resumen de salud del servicio | Aceptado |
+| [ADR-0010](../decisions/ADR-0010.md) | Cierre controlado y liberación de recursos | Aceptado |
+| [ADR-0011](../decisions/ADR-0011.md) | Protocolo de red documentado y versionado (JSON por línea, saludo con versión; se descartaron HTTP y el enmarcado por longitud) | Aceptado |
+| [ADR-0012](../decisions/ADR-0012.md) | Múltiples clientes: hilo por cliente, candado de comandos, `Q_MAX_CLIENTES` | Aceptado |
+| [ADR-0013](../decisions/ADR-0013.md) | Alcance de red: localhost, LAN autorizada o VPN | Aceptado |
 
-La red (TCP 5000, JSON por línea, clave de acceso) no tiene ADR propio todavía. Si el profesor lo pide, es la decisión con más alternativas: HTTP en vez de TCP, token fijo en vez de clave por arranque, TLS.
+Índice con responsables y evidencia: [docs/decisions/README.md](../decisions/README.md).
 
 Incidentes: [INC-001](../incidents/INC-001.md) (cancelación en cola), [INC-002](../incidents/INC-002.md) (huérfanos tras `kill -9`).
