@@ -220,9 +220,6 @@ def iniciar():
     print(f"  Dirección:       {ip}:{PUERTO}")
     print(f"  Clave de acceso: {CLAVE}")
     print(f"  Inactividad:     se desconecta a un cliente tras {TIEMPO_INACTIVO} s sin mensajes")
-    print("  En la otra computadora: python cliente.py")
-    print(f"  (si no encuentra el servidor: python cliente.py {ip})")
-    print()
     main.repl()
 
 
