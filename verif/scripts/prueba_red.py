@@ -88,8 +88,12 @@ def pedir(s, mensaje):
 
 
 def conectar():
+    """Conecta y se autentica con el protocolo 1.0: saludo del servidor, versión y clave."""
     s = socket.create_connection(("127.0.0.1", PUERTO), timeout=5)
-    assert pedir(s, (json.dumps({"clave": SRV.clave}) + "\n").encode()).get("ok"), "clave rechazada"
+    saludo = json.loads(leer_linea(s))
+    assert saludo.get("version"), f"el servidor no saludó con su versión: {saludo}"
+    peticion = {"version": saludo["version"], "clave": SRV.clave}
+    assert pedir(s, (json.dumps(peticion) + "\n").encode()).get("ok"), "clave rechazada"
     return s
 
 
@@ -187,8 +191,13 @@ def tc035():
 
 
 def tc036():
-    """Cliente conectado que no manda nada: se cierra por inactividad con aviso."""
-    s = socket.create_connection(("127.0.0.1", PUERTO), timeout=INACTIVIDAD + 10)
+    """Cliente conectado que no manda nada: se cierra por inactividad con aviso.
+
+    El cliente se autentica primero: Q_INACTIVIDAD corre después de la clave.
+    Antes de autenticarse el límite es otro (30 s, ACCESS_DENIED SIN_AUTENTICAR).
+    """
+    s = conectar()
+    s.settimeout(INACTIVIDAD + 10)
     t0, recibido, cerrada = time.time(), b"", False
     try:
         while True:
@@ -211,7 +220,11 @@ def tc037():
     s = conectar()
     SRV.detener()
     try:
-        perdida = leer_linea(s) == ""  # el cliente se entera: la conexión se cerró
+        # El cliente se entera: recibe el aviso de cierre (cerrar=true) o la conexión se cierra.
+        linea = leer_linea(s)
+        perdida = linea == "" or json.loads(linea).get("cerrar") is True
+        if linea:
+            perdida = perdida and leer_linea(s) == ""  # y después de avisar, sí cierra
     except OSError:
         perdida = True
     s.close()
