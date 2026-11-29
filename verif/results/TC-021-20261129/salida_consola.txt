@@ -1,0 +1,19 @@
+>>> queue sleep 2
+ID: [1] agregado a la cola
+>>> queue bash -c 'exit 3'
+ID: [2] agregado a la cola
+>>> queue sleep 30
+ID: [3] agregado a la cola
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     RUNNING      data/salidas/cola-1.out                        1s restantes         sleep 2
+2     QUEUED       data/salidas/cola-2.out                                             bash -c 'exit 3'
+3     QUEUED       data/salidas/cola-3.out                                             sleep 30
+>>> queue cancelar 3
+Trabajo [3] cancelado (estaba en cola)
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     SUCCEEDED    data/salidas/cola-1.out              0         2.02s ejecución      sleep 2
+2     FAILED       data/salidas/cola-2.out              -1        0.01s ejecución      bash -c 'exit 3'
+3     CANCELED     data/salidas/cola-3.out                                             sleep 30
+

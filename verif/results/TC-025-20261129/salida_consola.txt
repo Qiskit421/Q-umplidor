@@ -1,0 +1,29 @@
+>>> queue sleep 600
+ID: [1] agregado a la cola
+>>> queue python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+ID: [2] agregado a la cola
+>>> queue sleep 601; echo fin
+ID: [3] agregado a la cola
+>>> queue echo recuperado
+ID: [4] agregado a la cola
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     RUNNING      data/salidas/cola-1.out                        599s restantes       sleep 600
+2     RUNNING      data/salidas/cola-2.out                        0s restantes         python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+3     RUNNING      data/salidas/cola-3.out                        0s restantes         sleep 601; echo fin
+4     QUEUED       data/salidas/cola-4.out                                             echo recuperado
+### kill -9 2994  (Q-umplidor muere sin poder limpiar)
+### Procesos de trabajos vivos tras la caída: 4 (padres: [1, 3003])
+
+Recuperación: el trabajo [1] seguía corriendo sin supervisión (pid 2999); se detuvo con SIGTERM.
+Recuperación: el trabajo [2] seguía corriendo sin supervisión (pid 3001); se detuvo con SIGKILL.
+Recuperación: el trabajo [3] seguía corriendo sin supervisión (pid 3003); se detuvo con SIGTERM.
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     INTERRUPTED  data/salidas/cola-1.out                        1.71s ejecución      sleep 600
+2     INTERRUPTED  data/salidas/cola-2.out                        2.57s ejecución      python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+3     INTERRUPTED  data/salidas/cola-3.out                        2.42s ejecución      sleep 601; echo fin
+4     SUCCEEDED    data/salidas/cola-4.out              0         0.00s ejecución      echo recuperado
+>>> salida 4
+recuperado
+

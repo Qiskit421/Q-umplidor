@@ -1,0 +1,43 @@
+{
+  "siguiente_id": 3,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 600",
+      "inicio": 1795990114.5994074,
+      "fin": 1795990115.2101665,
+      "estado": "Interrumpido",
+      "codigo": -15,
+      "es_cola": true,
+      "segundos_solicitados": 600,
+      "momento_encolado": 1795990114.5987217,
+      "argumentos_cola": "sleep 600",
+      "motivo_fin": "cierre de Q-umplidor",
+      "senal_final": "SIGTERM",
+      "huella": {
+        "pid": 3032,
+        "inicio_proceso": 168615,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "inicio": 1795990114.8000405,
+      "fin": 1795990116.2119987,
+      "estado": "Interrumpido",
+      "codigo": -9,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1795990114.7989364,
+      "argumentos_cola": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "motivo_fin": "cierre de Q-umplidor",
+      "senal_final": "SIGKILL",
+      "huella": {
+        "pid": 3034,
+        "inicio_proceso": 168635,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    }
+  ]
+}

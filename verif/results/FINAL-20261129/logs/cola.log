@@ -1,0 +1,17 @@
+[PASS] TC-005 Cancelar en cola y en ejecución
+[PASS] TC-016 Rechazo explícito con la cola llena
+== verif/results/TC-005-20261129
+Caso: TC-005 (RF-10)
+Fecha: Sun Nov 29 16:07:48 CST 2026
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Resultado: PASS
+
+== verif/results/TC-016-20261129
+Caso: TC-016 (RF-25, RNF-29)
+Fecha: Sun Nov 29 16:07:52 CST 2026
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Configuración: Q_CAPACIDAD_COLA=2, Q_LIMITE_CONCURRENCIA=1
+Resultado: PASS
+

@@ -1,0 +1,5 @@
+Caso: TC-005 (RF-10)
+Fecha: Sun Nov 29 16:07:48 CST 2026
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Resultado: PASS

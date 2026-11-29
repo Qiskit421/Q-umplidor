@@ -1,0 +1,43 @@
+{
+  "siguiente_id": 3,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "inicio": 1795990097.695087,
+      "fin": 1795990101.0367327,
+      "estado": "Falló (tiempo máximo excedido)",
+      "codigo": -9,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1795990097.6942086,
+      "argumentos_cola": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "motivo_fin": "tiempo máximo excedido",
+      "senal_final": "SIGKILL",
+      "huella": {
+        "pid": 2973,
+        "inicio_proceso": 166925,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 1",
+      "inicio": 1795990097.7955976,
+      "fin": 1795990098.8142927,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 1,
+      "momento_encolado": 1795990097.7942724,
+      "argumentos_cola": "sleep 1",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2975,
+        "inicio_proceso": 166935,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    }
+  ]
+}

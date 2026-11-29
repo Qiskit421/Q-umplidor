@@ -1,0 +1,5 @@
+Caso: TC-020 — Límite configurable de concurrencia (RF-05)
+Fecha: 2026-11-29T16:08:08
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Configuración: {'Q_LIMITE_CONCURRENCIA': '2'}

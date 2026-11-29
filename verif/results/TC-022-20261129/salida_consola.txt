@@ -1,0 +1,31 @@
+>>> queue sleep 300
+ID: [1] agregado a la cola
+>>> queue python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+ID: [2] agregado a la cola
+>>> queue sleep 77; echo fin
+ID: [3] agregado a la cola
+>>> queue bash -c 'sleep 88; echo x'
+ID: [4] agregado a la cola
+>>> politica
+Política de escalamiento:
+  1. SIGTERM al grupo de procesos del trabajo
+  2. Gracia: 1s (Q_GRACIA_SIGTERM)
+  3. SIGKILL si sigue vivo, y wait() para no dejar zombis
+  Tiempo máximo por trabajo: sin límite (Q_TIEMPO_MAXIMO=0)
+### Procesos de los trabajos antes de cancelar: 6
+>>> queue cancelar 1
+Trabajo [1] cancelado
+>>> queue cancelar 2
+Trabajo [2] cancelado (no respondió a SIGTERM en 1s, se forzó con SIGKILL)
+>>> queue cancelar 3
+Trabajo [3] cancelado
+>>> queue cancelar 4
+Trabajo [4] cancelado
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     CANCELED     data/salidas/cola-1.out              -1        1.52s ejecución      sleep 300
+2     CANCELED     data/salidas/cola-2.out              -1        2.34s ejecución      python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+3     CANCELED     data/salidas/cola-3.out              -1        2.15s ejecución      sleep 77; echo fin
+4     CANCELED     data/salidas/cola-4.out              -1        2.05s ejecución      bash -c 'sleep 88; echo x'
+### Procesos de los trabajos después de cancelar: 0
+

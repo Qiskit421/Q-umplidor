@@ -1,0 +1,6 @@
+Caso: TC-016 (RF-25, RNF-29)
+Fecha: Sun Nov 29 16:07:52 CST 2026
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Configuración: Q_CAPACIDAD_COLA=2, Q_LIMITE_CONCURRENCIA=1
+Resultado: PASS

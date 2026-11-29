@@ -1,0 +1,43 @@
+{
+  "siguiente_id": 3,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 300",
+      "inicio": 1795990103.2338715,
+      "fin": 1795990104.0488389,
+      "estado": "Falló (código -9)",
+      "codigo": -9,
+      "es_cola": true,
+      "segundos_solicitados": 300,
+      "momento_encolado": 1795990103.2330573,
+      "argumentos_cola": "sleep 300",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2985,
+        "inicio_proceso": 167478,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 301",
+      "inicio": 1795990103.4346468,
+      "fin": 1795990104.0498142,
+      "estado": "Falló (código -15)",
+      "codigo": -15,
+      "es_cola": true,
+      "segundos_solicitados": 301,
+      "momento_encolado": 1795990103.4332964,
+      "argumentos_cola": "sleep 301",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2987,
+        "inicio_proceso": 167499,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    }
+  ]
+}

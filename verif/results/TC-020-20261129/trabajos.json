@@ -1,0 +1,100 @@
+{
+  "siguiente_id": 6,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 2",
+      "inicio": 1795990079.4648118,
+      "fin": 1795990081.480611,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990079.4639916,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2813,
+        "inicio_proceso": 165102,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 2",
+      "inicio": 1795990079.5659034,
+      "fin": 1795990081.5878828,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990079.5643337,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2815,
+        "inicio_proceso": 165112,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 3,
+      "comando": "sleep 2",
+      "inicio": 1795990081.4820778,
+      "fin": 1795990083.4981265,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990079.6645432,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2840,
+        "inicio_proceso": 165303,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 4,
+      "comando": "sleep 2",
+      "inicio": 1795990081.5891557,
+      "fin": 1795990083.6085174,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990079.764768,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2843,
+        "inicio_proceso": 165314,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 5,
+      "comando": "sleep 2",
+      "inicio": 1795990083.5019279,
+      "fin": 1795990085.5241737,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990079.8648226,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2878,
+        "inicio_proceso": 165505,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    }
+  ]
+}

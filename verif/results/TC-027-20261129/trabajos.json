@@ -1,0 +1,54 @@
+{
+  "siguiente_id": 4,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 30",
+      "inicio": 1795990116.9446466,
+      "fin": 1795990118.253592,
+      "estado": "Interrumpido",
+      "codigo": -15,
+      "es_cola": true,
+      "segundos_solicitados": 30,
+      "momento_encolado": 1795990116.9439352,
+      "argumentos_cola": "sleep 30",
+      "motivo_fin": "cierre de Q-umplidor",
+      "senal_final": "SIGTERM",
+      "huella": {
+        "pid": 3045,
+        "inicio_proceso": 168849,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 30",
+      "inicio": null,
+      "fin": null,
+      "estado": "En cola",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 30,
+      "momento_encolado": 1795990117.1441014,
+      "argumentos_cola": "sleep 30",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": null
+    },
+    {
+      "id": 3,
+      "comando": "sleep 30",
+      "inicio": null,
+      "fin": null,
+      "estado": "En cola",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 30,
+      "momento_encolado": 1795990117.3443375,
+      "argumentos_cola": "sleep 30",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Caso: TC-027 — Saturación de la cola con el límite lleno (RF-25, RF-05, RNF-29)
+Fecha: 2026-11-29T16:08:38
+Commit: 691d50a
+Entorno: Linux 6.18.44-fc-v880, Python 3.13.18
+Configuración: {'Q_LIMITE_CONCURRENCIA': '1', 'Q_CAPACIDAD_COLA': '2', 'Q_GRACIA_SIGTERM': '1'}

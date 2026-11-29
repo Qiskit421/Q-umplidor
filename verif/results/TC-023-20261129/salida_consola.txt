@@ -1,0 +1,17 @@
+>>> politica
+Política de escalamiento:
+  1. SIGTERM al grupo de procesos del trabajo
+  2. Gracia: 1s (Q_GRACIA_SIGTERM)
+  3. SIGKILL si sigue vivo, y wait() para no dejar zombis
+  Tiempo máximo por trabajo: 2s (Q_TIEMPO_MAXIMO); al superarlo se detiene y queda FAILED
+>>> queue python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+ID: [1] agregado a la cola
+>>> queue sleep 1
+ID: [2] agregado a la cola
+
+[aviso] Trabajo [1] de la cola superó el tiempo máximo y se detuvo (forzado con SIGKILL)
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     FAILED       data/salidas/cola-1.out              -1        3.34s ejecución      python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+2     SUCCEEDED    data/salidas/cola-2.out              0         1.02s ejecución      sleep 1
+

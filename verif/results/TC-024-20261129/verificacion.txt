@@ -1,0 +1,8 @@
+PASS  Sin procesos zombi hijos de Q-umplidor (al terminar)
+PASS  Q-umplidor no deja archivos de data/ abiertos (al terminar)
+PASS  Sin zombis aunque nadie consultó el trabajo
+PASS  Matado con SIGKILL -> FAILED con el código de SIGKILL  [('Falló (código -9)', -9)]
+PASS  Matado con SIGTERM -> FAILED con el código de SIGTERM  [('Falló (código -15)', -15)]
+PASS  No se reportan como CANCELED (nadie pidió cancelar)
+
+RESULTADO TC-024: PASS

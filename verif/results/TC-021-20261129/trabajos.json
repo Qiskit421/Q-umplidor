@@ -1,0 +1,58 @@
+{
+  "siguiente_id": 4,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 2",
+      "inicio": 1795990088.573404,
+      "fin": 1795990090.590247,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1795990088.5724475,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2940,
+        "inicio_proceso": 166012,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "bash -c 'exit 3'",
+      "inicio": 1795990090.591752,
+      "fin": 1795990090.598364,
+      "estado": "Falló (código 3)",
+      "codigo": 3,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1795990088.772611,
+      "argumentos_cola": "bash -c 'exit 3'",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 2943,
+        "inicio_proceso": 166214,
+        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+      }
+    },
+    {
+      "id": 3,
+      "comando": "sleep 30",
+      "inicio": null,
+      "fin": 1795990089.3731203,
+      "estado": "Cancelado",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 30,
+      "momento_encolado": 1795990088.9727943,
+      "argumentos_cola": "sleep 30",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": null
+    }
+  ]
+}
