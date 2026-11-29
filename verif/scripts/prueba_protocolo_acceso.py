@@ -478,7 +478,7 @@ CASOS = {
     "TC-041": ("Versión ausente o mal escrita", tc041),
     "TC-042": ("Clave incorrecta con códigos e intentos", tc042),
     "TC-043": ("Respuesta grande recortada", tc043),
-    "TC-044": ("cliente.py: sesión completa", tc044),
+    "TC-044": ("Sesión completa con cliente.py", tc044),
     "TC-045": ("cliente.py muestra el motivo del rechazo", tc045),
     "TC-046": ("Cinco clientes a la vez", tc046),
     "TC-047": ("Límite de clientes y lugar liberado", tc047),
@@ -489,7 +489,7 @@ CASOS = {
     "TC-052": ("Red pública impide arrancar", tc052),
     "TC-053": ("Interfaz pública impide arrancar", tc053),
     "TC-054": ("VPN y LAN privadas aceptadas", tc054),
-    "TC-055": ("LAN: filtro por red desde la IP de red", tc055),
+    "TC-055": ("Filtro por red desde la IP de LAN", tc055),
 }
 
 
