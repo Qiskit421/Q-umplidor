@@ -158,6 +158,87 @@ Esto vale igual si cierras con Ctrl+C, Ctrl+D, `kill` o cerrando la ventana de l
 
 - Todavía no hay bitácora de eventos (ver pendientes).
 
+## Uso por red: servidor, cliente y acceso (LAN o VPN)
+
+El servidor es el mismo Q-umplidor (misma cola, mismos comandos) que además acepta clientes por
+la red. **Por defecto solo acepta conexiones de la misma computadora**; para usarlo desde otra
+hay que decir en qué red escucha y qué redes admite. Nunca se expone a Internet: si le das una
+IP o una red pública, no arranca.
+
+### Arrancar el servidor
+
+```bash
+python3 src/servidor.py                    # solo esta computadora (127.0.0.1:5000)
+```
+
+Al arrancar muestra la dirección, la **clave de acceso** (nueva cada vez), la versión del
+protocolo, las redes admitidas y el máximo de clientes:
+
+```text
+Q-umplidor Network Edition - servidor
+  Dirección:       192.168.1.10:5000
+  Clave de acceso: 482913
+  Protocolo:       q-umplidor 1.0
+  Redes admitidas: 192.168.1.0/24, 127.0.0.1/32
+  Clientes:        máximo 5 a la vez
+```
+
+| Variable | Por defecto | Para qué |
+|---|---|---|
+| `Q_INTERFAZ` | `127.0.0.1` | IP de esta computadora donde escucha. Usa la de la LAN o la de la VPN; `0.0.0.0` = todas. Una IP pública no se acepta |
+| `Q_REDES_PERMITIDAS` | `127.0.0.1/32,::1/128` | Redes desde las que se aceptan clientes, separadas por comas. Solo localhost, redes privadas (`10.x`, `172.16-31.x`, `192.168.x`) o VPN (`100.64.0.0/10`) |
+| `Q_PUERTO` | `5000` | Puerto TCP |
+| `Q_MAX_CLIENTES` | `5` | Clientes conectados al mismo tiempo (1 a 100); el siguiente recibe "servidor ocupado" |
+| `Q_INACTIVIDAD` | `300` | Segundos sin mensajes antes de desconectar a un cliente |
+
+Configuraciones típicas:
+
+```bash
+# LAN de la casa o el laboratorio (el servidor tiene la IP 192.168.1.10)
+Q_INTERFAZ=192.168.1.10 Q_REDES_PERMITIDAS=192.168.1.0/24,127.0.0.1/32 python3 src/servidor.py
+
+# VPN con Tailscale (servidor 100.101.102.5, otro equipo 100.101.102.7)
+Q_INTERFAZ=100.101.102.5 Q_REDES_PERMITIDAS=100.101.102.7/32,127.0.0.1/32 python3 src/servidor.py
+```
+
+**Si usas WSL 2:** otra computadora no llega a WSL por la LAN sin configurar algo, porque WSL
+usa NAT. Hay dos opciones: activar en Windows `networkingMode=mirrored` en
+`%UserProfile%\.wslconfig` (y reiniciar con `wsl --shutdown`), o instalar Tailscale **dentro**
+de WSL y usar su IP `100.x`.
+
+### Conectarse con el cliente
+
+```bash
+python3 src/cliente.py                     # busca el servidor en la LAN
+python3 src/cliente.py 192.168.1.10        # con la IP
+python3 src/cliente.py 192.168.1.10:6000   # si el servidor usa otro Q_PUERTO
+```
+
+Escribe la clave que muestra el servidor. Después usa los mismos comandos que en la consola
+(`queue ...`, `queue`, `salida <id>`, `queue cancelar <id>`, `salud`, `help`), y `salir` para
+desconectarte.
+
+```text
+Clave de acceso de laptop-ruy: 482913
+Conectado a Q-umplidor en laptop-ruy (192.168.1.10), protocolo 1.0.
+Q-umplidor@192.168.1.10> queue sleep 30
+ID: [1] agregado a la cola
+```
+
+### Mensajes del cliente y qué hacer
+
+| Mensaje | Qué pasó | Qué hacer |
+|---|---|---|
+| `acceso denegado: su dirección no está autorizada` | Tu IP no está en `Q_REDES_PERMITIDAS` del servidor | Que agreguen tu red o tu IP y reinicien el servidor |
+| `servidor ocupado: ya hay N clientes conectados` | Se llegó a `Q_MAX_CLIENTES` | Intenta más tarde o que suban el máximo |
+| `Clave incorrecta. Intentos restantes: N.` | Clave equivocada | Revisa la clave en la pantalla del servidor; al tercer error se cierra |
+| `Versión de protocolo incompatible` | El cliente y el servidor son de versiones distintas | Usa `cliente.py` de la misma versión que el servidor |
+| `desconectado por inactividad` | No mandaste nada en `Q_INACTIVIDAD` segundos | Vuelve a conectarte |
+| `[salida recortada: ...]` | La salida pasa de 1 MiB | El archivo completo está en el servidor (`data/salidas/`) |
+| `No se pudo conectar ... Connection refused` | El servidor no está corriendo o escucha en otra IP o puerto | Revisa la dirección que muestra el servidor y `Q_INTERFAZ` |
+
+El formato de los mensajes está en la [especificación del protocolo](../technical-guide/Protocolo.md).
+
 ## Pendiente para el Avance 02
 
 Esto todavía no está integrado en `main`. Cuando Ingeniería lo termine, lo probamos y lo movemos a la sección de arriba con su comando real:
