@@ -4,77 +4,77 @@
     {
       "id": 1,
       "comando": "sleep 300",
-      "inicio": 1795990093.3068397,
-      "fin": 1795990094.8266149,
+      "inicio": 1796012567.9106188,
+      "fin": 1796012569.4165766,
       "estado": "Cancelado",
       "codigo": -15,
       "es_cola": true,
       "segundos_solicitados": 300,
-      "momento_encolado": 1795990093.306035,
+      "momento_encolado": 1796012567.9089084,
       "argumentos_cola": "sleep 300",
       "motivo_fin": "cancelado por el usuario",
       "senal_final": "SIGTERM",
       "huella": {
-        "pid": 2952,
-        "inicio_proceso": 166486,
-        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+        "pid": 907,
+        "inicio_proceso": 36267,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
       }
     },
     {
       "id": 2,
       "comando": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
-      "inicio": 1795990093.5075672,
-      "fin": 1795990095.847344,
+      "inicio": 1796012568.111089,
+      "fin": 1796012570.4386857,
       "estado": "Cancelado",
       "codigo": -9,
       "es_cola": true,
       "segundos_solicitados": 0,
-      "momento_encolado": 1795990093.5062597,
+      "momento_encolado": 1796012568.1094825,
       "argumentos_cola": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
       "motivo_fin": "cancelado por el usuario",
       "senal_final": "SIGKILL",
       "huella": {
-        "pid": 2954,
-        "inicio_proceso": 166506,
-        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+        "pid": 909,
+        "inicio_proceso": 36287,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
       }
     },
     {
       "id": 3,
       "comando": "sleep 77; echo fin",
-      "inicio": 1795990093.7077873,
-      "fin": 1795990095.854506,
+      "inicio": 1796012568.3118906,
+      "fin": 1796012570.4582312,
       "estado": "Cancelado",
       "codigo": -15,
       "es_cola": true,
       "segundos_solicitados": 0,
-      "momento_encolado": 1795990093.7064476,
+      "momento_encolado": 1796012568.3099205,
       "argumentos_cola": "sleep 77; echo fin",
       "motivo_fin": "cancelado por el usuario",
       "senal_final": "SIGTERM",
       "huella": {
-        "pid": 2956,
-        "inicio_proceso": 166526,
-        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+        "pid": 911,
+        "inicio_proceso": 36307,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
       }
     },
     {
       "id": 4,
       "comando": "bash -c 'sleep 88; echo x'",
-      "inicio": 1795990093.9077685,
-      "fin": 1795990095.9550643,
+      "inicio": 1796012568.5125737,
+      "fin": 1796012570.5591903,
       "estado": "Cancelado",
       "codigo": -15,
       "es_cola": true,
       "segundos_solicitados": 0,
-      "momento_encolado": 1795990093.9066157,
+      "momento_encolado": 1796012568.510685,
       "argumentos_cola": "bash -c 'sleep 88; echo x'",
       "motivo_fin": "cancelado por el usuario",
       "senal_final": "SIGTERM",
       "huella": {
-        "pid": 2959,
-        "inicio_proceso": 166546,
-        "boot_id": "dba35145-f86d-43ac-80b2-9c040616313a"
+        "pid": 914,
+        "inicio_proceso": 36327,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
       }
     }
   ]

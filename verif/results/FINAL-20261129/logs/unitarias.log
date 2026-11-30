@@ -80,7 +80,7 @@ test_tabulador_es_valido (test_validacion.PruebasValidacionSolicitudes.test_tabu
 test_un_caracter_sobre_el_limite_se_rechaza (test_validacion.PruebasValidacionSolicitudes.test_un_caracter_sobre_el_limite_se_rechaza) ... ok
 
 ----------------------------------------------------------------------
-Ran 79 tests in 0.030s
+Ran 79 tests in 0.024s
 
 OK
 

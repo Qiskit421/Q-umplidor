@@ -23,8 +23,8 @@ Trabajo [3] cancelado
 Trabajo [4] cancelado
 >>> queue
 ID    Estado       Salida                               E-Level   Tiempo               Comando
-1     CANCELED     data/salidas/cola-1.out              -1        1.52s ejecución      sleep 300
-2     CANCELED     data/salidas/cola-2.out              -1        2.34s ejecución      python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+1     CANCELED     data/salidas/cola-1.out              -1        1.51s ejecución      sleep 300
+2     CANCELED     data/salidas/cola-2.out              -1        2.33s ejecución      python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
 3     CANCELED     data/salidas/cola-3.out              -1        2.15s ejecución      sleep 77; echo fin
 4     CANCELED     data/salidas/cola-4.out              -1        2.05s ejecución      bash -c 'sleep 88; echo x'
 ### Procesos de los trabajos después de cancelar: 0

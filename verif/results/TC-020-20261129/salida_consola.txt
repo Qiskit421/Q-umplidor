@@ -24,7 +24,7 @@ ID    Estado       Salida                               E-Level   Tiempo        
 >>> queue
 ID    Estado       Salida                               E-Level   Tiempo               Comando
 1     SUCCEEDED    data/salidas/cola-1.out              0         2.02s ejecución      sleep 2
-2     SUCCEEDED    data/salidas/cola-2.out              0         2.02s ejecución      sleep 2
+2     SUCCEEDED    data/salidas/cola-2.out              0         2.03s ejecución      sleep 2
 3     SUCCEEDED    data/salidas/cola-3.out              0         2.02s ejecución      sleep 2
 4     SUCCEEDED    data/salidas/cola-4.out              0         2.02s ejecución      sleep 2
 5     SUCCEEDED    data/salidas/cola-5.out              0         2.02s ejecución      sleep 2

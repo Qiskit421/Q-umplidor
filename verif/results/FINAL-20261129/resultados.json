@@ -1,7 +1,7 @@
 {
   "veredicto": "PASS",
-  "fecha": "2026-11-29T16:07:41",
-  "commit": "691d50a",
+  "fecha": "2026-11-29T22:22:15",
+  "commit": "7a7892b",
   "conteo": {
     "PASS": 56,
     "FAIL": 0,
@@ -11,13 +11,13 @@
     {
       "clave": "construccion",
       "titulo": "Construcción",
-      "segundos": 0.7,
+      "segundos": 0.6,
       "casos": [
         {
           "id": "BUILD",
           "titulo": "construir.sh",
           "resultado": "PASS",
-          "detalle": "OK Python 3.13 (se necesita 3.10 o más nuev; OK solo biblioteca estándar de Python (ADR-; OK src/, verif/scripts/ y verif/test-cases/; OK sin avisos; OK bitácora y protocolo; OK "
+          "detalle": "OK Python 3.14 (se necesita 3.10 o más nuev; OK solo biblioteca estándar de Python (ADR-; OK src/, verif/scripts/ y verif/test-cases/; OMITIDO pyflakes no está instalado (opcional: su; OK bitácora y protocolo; OK "
         }
       ]
     },
@@ -85,7 +85,7 @@
     {
       "clave": "avance01",
       "titulo": "Avance 01: operación local básica",
-      "segundos": 6.5,
+      "segundos": 6.6,
       "casos": [
         {
           "id": "CP-001",
@@ -159,7 +159,7 @@
     {
       "clave": "avance02",
       "titulo": "Avance 02: concurrencia, estados, escalamiento y recuperación",
-      "segundos": 39.8,
+      "segundos": 39.7,
       "casos": [
         {
           "id": "TC-020",
@@ -250,7 +250,7 @@
           "id": "TC-033",
           "titulo": "Mensaje demasiado grande",
           "resultado": "PASS",
-          "detalle": "cortó la conexión tras 2560 KB; aviso={\"codigo\": \"MENSAJE_GRANDE\", \"error\": \"mensaje dem"
+          "detalle": "cortó la conexión tras 832 KB; aviso={\"codigo\": \"MENSAJE_GRANDE\", \"error\": \"mensaje dem"
         },
         {
           "id": "TC-034",
@@ -281,19 +281,19 @@
     {
       "clave": "acceso",
       "titulo": "Protocolo versionado, múltiples clientes y acceso",
-      "segundos": 30.5,
+      "segundos": 30.7,
       "casos": [
         {
           "id": "TC-038",
           "titulo": "Saludo con protocolo y versión",
           "resultado": "PASS",
-          "detalle": "saludo={'protocolo': 'q-umplidor', 'version': '1.0', 'servidor': 'vm'}"
+          "detalle": "saludo={'protocolo': 'q-umplidor', 'version': '1.0', 'servidor': 'RuyPc'}"
         },
         {
           "id": "TC-039",
           "titulo": "Versión compatible (otra MENOR)",
           "resultado": "PASS",
-          "detalle": "cliente 1.7 -> {'ok': True, 'version': '1.0', 'servidor': 'vm'}; luego 'limite' respondió: True"
+          "detalle": "cliente 1.7 -> {'ok': True, 'version': '1.0', 'servidor': 'RuyPc'}; luego 'limite' respondió: True"
         },
         {
           "id": "TC-040",
@@ -323,7 +323,7 @@
           "id": "TC-044",
           "titulo": "Sesión completa con cliente.py",
           "resultado": "PASS",
-          "detalle": "código 0; Clave de acceso de vm: Conectado a Q-umplidor en vm (127.0.0.1), protocolo 1.0. | Servidor de red ............. escuchan"
+          "detalle": "código 0; Clave de acceso de RuyPc: Conectado a Q-umplidor en RuyPc (127.0.0.1), protocolo 1.0. | Servidor de red ............. es"
         },
         {
           "id": "TC-045",
@@ -359,7 +359,7 @@
           "id": "TC-050",
           "titulo": "Por defecto solo localhost",
           "resultado": "PASS",
-          "detalle": "TCP en ['127.0.0.1'], UDP 5001 en ['127.0.0.1']; conexión a 192.0.2.2:5100 rechazada=True"
+          "detalle": "TCP en ['127.0.0.1'], UDP 5001 en ['127.0.0.1']; conexión a 172.27.176.193:5100 rechazada=True"
         },
         {
           "id": "TC-051",
@@ -389,7 +389,7 @@
           "id": "TC-055",
           "titulo": "Filtro por red desde la IP de LAN",
           "resultado": "PASS",
-          "detalle": "desde 192.0.2.2 sin autorizar -> IP_NO_PERMITIDA; con Q_REDES_PERMITIDAS=192.0.2.0/24 y Q_INTERFAZ=192.0.2.2 -> entra; localhost ya no llega=True"
+          "detalle": "desde 172.27.176.193 sin autorizar -> IP_NO_PERMITIDA; con Q_REDES_PERMITIDAS=172.27.176.0/24 y Q_INTERFAZ=172.27.176.193 -> entra; localhost ya no llega=True"
         }
       ]
     }

@@ -14,6 +14,6 @@ Trabajo [3] cancelado (estaba en cola)
 >>> queue
 ID    Estado       Salida                               E-Level   Tiempo               Comando
 1     SUCCEEDED    data/salidas/cola-1.out              0         2.02s ejecución      sleep 2
-2     FAILED       data/salidas/cola-2.out              -1        0.01s ejecución      bash -c 'exit 3'
+2     FAILED       data/salidas/cola-2.out              -1        0.00s ejecución      bash -c 'exit 3'
 3     CANCELED     data/salidas/cola-3.out                                             sleep 30
 
