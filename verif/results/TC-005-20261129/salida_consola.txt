@@ -1,0 +1,17 @@
+Q-umplidor> ID: [1] agregado a la cola
+Q-umplidor> ID: [2] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+Q-umplidor> ID: [3] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+Q-umplidor> ID: [4] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+Q-umplidor> Trabajo [2] cancelado (estaba en cola)
+Q-umplidor> Trabajo [4] cancelado (estaba en cola)
+Q-umplidor> Trabajo [1] cancelado
+Q-umplidor> ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     CANCELED     /tmp/tmp.S1CyZcbdJo/salidas/cola-1.out -1        0.48s ejecución      sleep 2
+2     CANCELED     /tmp/tmp.S1CyZcbdJo/salidas/cola-2.out                                sleep 2
+3     SUCCEEDED    /tmp/tmp.S1CyZcbdJo/salidas/cola-3.out 0         2.02s ejecución      sleep 2
+4     CANCELED     /tmp/tmp.S1CyZcbdJo/salidas/cola-4.out                                sleep 2
+Q-umplidor> 
+inicio del trabajo 2 en trabajos.json: None

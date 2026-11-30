@@ -15,6 +15,9 @@ Uso, desde la raíz del repositorio (Linux o WSL):
   python3 verif/scripts/prueba_avance02_ruy.py            # todos los casos
   python3 verif/scripts/prueba_avance02_ruy.py TC-022     # solo algunos
 
+Todos los casos usan la cola (queue), que es la que aplica el límite, guarda
+y recupera los trabajos desde el PR #155.
+
 No toca data/ del repositorio: cada caso corre una copia de src/ en una carpeta
 temporal. La evidencia queda en verif/results/<caso>-<fecha>/:
   entorno.txt          fecha, commit, sistema y configuración
@@ -178,29 +181,39 @@ def sin_restos(caso, q, nombre="al terminar"):
     """Comprobación común: ni zombis ni archivos abiertos de data/."""
     caso.check(f"Sin procesos zombi hijos de Q-umplidor ({nombre})", not zombis_hijos_de(q.p.pid))
     try:
-        abiertos = [f for f in os.listdir(f"/proc/{q.p.pid}/fd")
-                    if "/data/" in os.path.realpath(f"/proc/{q.p.pid}/fd/{f}")]
+        # q-umplidor.lock es el candado de una sola instancia: se queda abierto
+        # a propósito mientras el programa corre y se libera al cerrarlo.
+        rutas = {f: os.path.realpath(f"/proc/{q.p.pid}/fd/{f}") for f in os.listdir(f"/proc/{q.p.pid}/fd")}
+        abiertos = [f"{f}:{Path(r).name}" for f, r in rutas.items()
+                    if "/data/" in r and not r.endswith("q-umplidor.lock")]
     except OSError:
         abiertos = []
     caso.check(f"Q-umplidor no deja archivos de data/ abiertos ({nombre})", not abiertos, abiertos)
 
 
 # ------------------------------------------------------------------ casos
+#
+# Desde el PR #155 solo la cola (queue) aplica el límite de concurrencia, guarda
+# los trabajos en trabajos.json y los recupera al reiniciar; "sleep N &" y
+# "ejecutar ... &" quedan fuera (matriz MT-10 y MT-15). Por eso cada caso usa
+# "queue <comando>" y "queue cancelar <id>".
 
 def tc020():
     c = Caso("TC-020", "Límite configurable de concurrencia", "RF-05",
              {"Q_LIMITE_CONCURRENCIA": "2"})
     q = QUmplidor(c.id, c.tmp, c.env)
     q.cmd("limite")
-    for comando in ["sleep 2 &", "sleep 2 &", "sleep 2 &", "queue sleep 2", "ejecutar echo hola &"]:
-        q.cmd(comando, 0.1)
+    for _ in range(5):
+        q.cmd("queue sleep 2", 0.1)
+    q.cmd("queue", 0.2)
+    vista_inicial = q.salida()
     maximo, muestras = 0, 0
     fin = time.time() + 6.5
     while time.time() < fin:  # cuenta procesos reales hijos de Q-umplidor
         hijos = [p for p in procesos() if p[1] == q.p.pid and not p[3].startswith("Z")]
         maximo, muestras = max(maximo, len(hijos)), muestras + 1
         time.sleep(0.05)
-    q.cmd("listar")
+    q.cmd("queue")
     q.cmd("limite 3")
     q.cmd("limite 0")
     q.cmd("limite x")
@@ -211,8 +224,7 @@ def tc020():
     c.check("Nunca hubo más de 2 procesos de trabajos a la vez", maximo <= 2,
             f"máximo observado {maximo} en {muestras} muestras")
     c.check("Sí hubo 2 trabajos en paralelo (no se serializó)", maximo == 2)
-    c.check("El tercer trabajo con & se envió a la cola por el límite",
-            "Límite de concurrencia alcanzado (2)" in s)
+    c.check("Los que no caben se muestran QUEUED", vista_inicial.count(" QUEUED ") == 3)
     c.check("Los 5 trabajos terminaron SUCCEEDED", all(t["estado"] == "Terminado" for t in d.values()),
             {i: t["estado"] for i, t in d.items()})
     inicio = {i: t["inicio"] for i, t in d.items()}
@@ -228,16 +240,14 @@ def tc021():
     c = Caso("TC-021", "Estados y tiempos coherentes", "RF-06",
              {"Q_LIMITE_CONCURRENCIA": "1", "Q_GRACIA_SIGTERM": "1"})
     q = QUmplidor(c.id, c.tmp, c.env)
-    q.cmd("sleep 2 &", 0.2)                      # 1 SUCCEEDED
-    q.cmd("ejecutar bash -c 'exit 3' &", 0.2)    # 2 QUEUED -> FAILED
+    q.cmd("queue sleep 2", 0.2)                  # 1 SUCCEEDED
+    q.cmd("queue bash -c 'exit 3'", 0.2)         # 2 QUEUED -> FAILED
     q.cmd("queue sleep 30", 0.2)                 # 3 QUEUED -> CANCELED en cola
-    q.cmd("listar", 0.2)
+    q.cmd("queue", 0.2)
     estados_en_cola = q.salida()
-    q.cmd("cancelar 3", 0.2)
-    time.sleep(2.5)
-    q.cmd("listar")
-    q.cmd("estado 2")
-    q.cmd("codigo 2")
+    q.cmd("queue cancelar 3", 0.2)
+    time.sleep(2.8)
+    q.cmd("queue")
     sin_restos(c, q)
     q.salir()
     c.guardar(q)
@@ -245,20 +255,19 @@ def tc021():
     c.check("Se muestra QUEUED mientras espera por el límite", " QUEUED " in estados_en_cola)
     c.check("Se muestra RUNNING mientras corre", " RUNNING " in estados_en_cola)
     c.check("Código 0 -> SUCCEEDED", d[1]["estado"] == "Terminado" and " SUCCEEDED " in s)
-    c.check("Código 3 -> FAILED y codigo informa 3",
-            d[2]["estado"].startswith("Falló") and "código de salida 3" in s)
+    c.check("Código 3 -> FAILED y se guarda el código 3",
+            d[2]["estado"].startswith("Falló") and d[2]["codigo"] == 3 and " FAILED " in s,
+            (d[2]["estado"], d[2]["codigo"]))
     c.check("Cancelado en cola -> CANCELED sin haber arrancado",
-            d[3]["estado"] == "Cancelado" and d[3]["inicio"] is None)
+            d[3]["estado"] == "Cancelado" and d[3]["inicio"] is None and " CANCELED " in s)
     for i, t in d.items():
-        envio = t.get("momento_encolado") or t["inicio"]
-        orden = [x for x in (envio, t["inicio"], t["fin"]) if x is not None]
+        orden = [x for x in (t["momento_encolado"], t["inicio"], t["fin"]) if x is not None]
         c.check(f"Trabajo {i}: envío <= inicio <= fin", orden == sorted(orden))
     c.check("El trabajo 2 registró tiempo de espera en cola (>= 1 s)",
             d[2]["inicio"] - d[2]["momento_encolado"] >= 1)
     c.check("Ningún trabajo quedó en estado no final", all(
         t["estado"] not in ("En ejecución", "En cola") for t in d.values()))
-    c.check("estado <id> muestra Enviado, Inicio, Fin, Espera y Ejecución",
-            all(k in s for k in ("Enviado:", "Inicio:", "Fin:", "Espera:", "Ejecución:")))
+    c.check("queue muestra el tiempo de ejecución de los terminados", "s ejecución" in s)
     return c
 
 
@@ -266,37 +275,34 @@ def tc022():
     c = Caso("TC-022", "Escalamiento SIGTERM -> SIGKILL sin huérfanos", "RF-30, RF-10",
              {"Q_LIMITE_CONCURRENCIA": "5", "Q_GRACIA_SIGTERM": "1"})
     q = QUmplidor(c.id, c.tmp, c.env)
-    q.cmd("sleep 300 &", 0.2)
-    q.cmd(f"ejecutar {TERCO} &", 0.2)
+    q.cmd("queue sleep 300", 0.2)
+    q.cmd(f"queue {TERCO}", 0.2)
     q.cmd("queue sleep 77; echo fin", 0.2)
-    q.cmd("ejecutar bash -c 'sleep 88; echo x' &", 0.6)
+    q.cmd("queue bash -c 'sleep 88; echo x'", 0.6)
     q.cmd("politica")
     grupos = grupos_de_hijos(q.p.pid)
     hijos_antes = vivos_de_grupos(grupos)
     q.nota(f"Procesos de los trabajos antes de cancelar: {len(hijos_antes)}")
-    q.cmd("cancelar 1", 0)
+    q.cmd("queue cancelar 1", 0)
     q.esperar("Trabajo [1] cancelado")
     t0 = time.time()
-    q.cmd("cancelar 2", 0)
+    q.cmd("queue cancelar 2", 0)
     q.esperar("Trabajo [2] cancelado")
     duracion_terco = time.time() - t0
-    q.cmd("cancelar 3", 0.1)
-    q.cmd("cancelar 4", 0.5)
-    q.cmd("codigo 1")
-    q.cmd("codigo 2")
-    q.cmd("estado 2")
+    q.cmd("queue cancelar 3", 0.1)
+    q.cmd("queue cancelar 4", 0.5)
+    q.cmd("queue")
     restos = vivos_de_grupos(grupos)
     q.nota(f"Procesos de los trabajos después de cancelar: {len(restos)}")
     sin_restos(c, q)
     q.salir()
     c.guardar(q)
     d, s = q.datos(), q.salida()
-    c.check("Antes de cancelar, los trabajos de shell tenían hijos (bash + sleep)",
-            len(hijos_antes) >= 6, f"{len(hijos_antes)} procesos")
-    c.check("Obediente: terminó con SIGTERM, código 143",
-            d[1]["senal_final"] == "SIGTERM" and "código de salida 143" in s)
-    c.check("Terco: se forzó con SIGKILL, código 137",
-            d[2]["senal_final"] == "SIGKILL" and "código de salida 137" in s)
+    c.check("Antes de cancelar había trabajos con varios procesos (shell + hijos)",
+            len(hijos_antes) >= 5, f"{len(hijos_antes)} procesos")
+    c.check("Obediente: terminó con SIGTERM", d[1]["senal_final"] == "SIGTERM", d[1]["senal_final"])
+    c.check("Terco: se forzó con SIGKILL y se avisó",
+            d[2]["senal_final"] == "SIGKILL" and "se forzó con SIGKILL" in s)
     c.check("Terco: se esperó la gracia (~1 s) antes de SIGKILL", duracion_terco >= 0.9,
             f"{duracion_terco:.2f}s")
     c.check("Los 4 quedaron CANCELED", all(t["estado"] == "Cancelado" for t in d.values()))
@@ -311,17 +317,16 @@ def tc023():
              {"Q_TIEMPO_MAXIMO": "2", "Q_GRACIA_SIGTERM": "1"})
     q = QUmplidor(c.id, c.tmp, c.env)
     q.cmd("politica")
-    q.cmd(f"ejecutar {TERCO} &", 0.1)
-    q.cmd("sleep 1 &", 4.5)
-    q.cmd("listar")
-    q.cmd("estado 1")
+    q.cmd(f"queue {TERCO}", 0.1)
+    q.cmd("queue sleep 1", 4.5)
+    q.cmd("queue")
     sin_restos(c, q)
     q.salir()
     c.guardar(q)
     d, s = q.datos(), q.salida()
     dur = d[1]["fin"] - d[1]["inicio"]
     c.check("El trabajo colgado se detuvo solo y quedó FAILED (tiempo máximo excedido)",
-            d[1]["estado"] == "Falló (tiempo máximo excedido)")
+            d[1]["estado"] == "Falló (tiempo máximo excedido)", d[1]["estado"])
     c.check("Se forzó con SIGKILL porque ignoraba SIGTERM", d[1]["senal_final"] == "SIGKILL")
     c.check("Se detuvo entre 2 y 4.5 s (límite + gracia)", 2 <= dur <= 4.5, f"{dur:.2f}s")
     c.check("Un trabajo corto no se ve afectado", d[2]["estado"] == "Terminado")
@@ -333,27 +338,25 @@ def tc024():
     c = Caso("TC-024", "Proceso hijo terminado desde fuera", "robustez, RF-06",
              {"Q_LIMITE_CONCURRENCIA": "3"})
     q = QUmplidor(c.id, c.tmp, c.env)
-    q.cmd("ejecutar sleep 300 &", 0.2)
+    q.cmd("queue sleep 300", 0.2)
     q.cmd("queue sleep 301", 0.6)
-    pids = {1: pid_hijo(q.p.pid, "sleep 300"), 2: pid_hijo(q.p.pid, "time.sleep(301)")}
+    pids = {1: pid_hijo(q.p.pid, "time.sleep(300)"), 2: pid_hijo(q.p.pid, "time.sleep(301)")}
     q.nota(f"kill -KILL {pids[1]}  (trabajo 1, desde otra terminal)")
     os.kill(pids[1], signal.SIGKILL)
     q.nota(f"kill -TERM {pids[2]}  (trabajo 2, desde otra terminal)")
     os.kill(pids[2], signal.SIGTERM)
     time.sleep(1)
     zombis = zombis_hijos_de(q.p.pid)  # sin que nadie haya consultado todavía
-    q.cmd("listar")
-    q.cmd("codigo 1")
-    q.cmd("codigo 2")
+    q.cmd("queue")
     sin_restos(c, q)
     q.salir()
     c.guardar(q)
-    d, s = q.datos(), q.salida()
+    d = q.datos()
     c.check("Sin zombis aunque nadie consultó el trabajo", not zombis, zombis)
-    c.check("Matado con SIGKILL -> FAILED, código 137",
-            d[1]["estado"].startswith("Falló") and "código de salida 137" in s)
-    c.check("Matado con SIGTERM -> FAILED, código 143",
-            d[2]["estado"].startswith("Falló") and "código de salida 143" in s)
+    c.check("Matado con SIGKILL -> FAILED con el código de SIGKILL",
+            d[1]["estado"].startswith("Falló") and d[1]["codigo"] in (-9, 137), (d[1]["estado"], d[1]["codigo"]))
+    c.check("Matado con SIGTERM -> FAILED con el código de SIGTERM",
+            d[2]["estado"].startswith("Falló") and d[2]["codigo"] in (-15, 143), (d[2]["estado"], d[2]["codigo"]))
     c.check("No se reportan como CANCELED (nadie pidió cancelar)",
             not any(t["estado"] == "Cancelado" for t in d.values()))
     return c
@@ -363,11 +366,11 @@ def tc025():
     c = Caso("TC-025", "Caída abrupta (kill -9) y recuperación", "RF-12, RF-13, RNF-10",
              {"Q_LIMITE_CONCURRENCIA": "3", "Q_GRACIA_SIGTERM": "1"})
     q = QUmplidor(c.id, c.tmp, c.env)
-    q.cmd("sleep 600 &", 0.2)
-    q.cmd(f"ejecutar {TERCO} &", 0.2)
+    q.cmd("queue sleep 600", 0.2)
+    q.cmd(f"queue {TERCO}", 0.2)
     q.cmd("queue sleep 601; echo fin", 0.2)
     q.cmd("queue echo recuperado", 0.2)       # 4: espera lugar (límite 3)
-    q.cmd("listar", 0.3)
+    q.cmd("queue", 0.3)
     grupos = grupos_de_hijos(q.p.pid)
     q.nota(f"kill -9 {q.p.pid}  (Q-umplidor muere sin poder limpiar)")
     q.p.kill()
@@ -379,8 +382,7 @@ def tc025():
     c.guardar(q)
     r = QUmplidor(c.id, c.tmp, c.env, limpiar=False)
     time.sleep(3)
-    r.cmd("listar")
-    r.cmd("estado 2")
+    r.cmd("queue")
     r.cmd("salida 4")
     restos = vivos_de_grupos(grupos)
     sin_restos(c, r, "después de reiniciar")
@@ -391,7 +393,7 @@ def tc025():
             f"{len(huerfanos)} procesos")
     c.check("Al reiniciar se detuvieron: ningún proceso de los trabajos sigue vivo", not restos, restos)
     c.check("Los 3 que corrían quedaron INTERRUPTED",
-            all(d[i]["estado"] == "Interrumpido" for i in (1, 2, 3)))
+            all(d[i]["estado"] == "Interrumpido" for i in (1, 2, 3)), {i: d[i]["estado"] for i in d})
     c.check("Se registró que eran huérfanos y con qué señal se detuvieron",
             all((d[i].get("motivo_fin") or "").startswith("recuperación") and d[i].get("senal_final")
                 for i in (1, 2, 3)))
@@ -407,8 +409,8 @@ def tc026():
              {"Q_GRACIA_SIGTERM": "1"})
     for senal in (signal.SIGTERM, signal.SIGHUP):
         q = QUmplidor(c.id, c.tmp, c.env)
-        q.cmd("sleep 600 &", 0.2)
-        q.cmd(f"ejecutar {TERCO} &", 0.4)
+        q.cmd("queue sleep 600", 0.2)
+        q.cmd(f"queue {TERCO}", 0.4)
         grupos = grupos_de_hijos(q.p.pid)
         q.nota(f"kill -{senal.name[3:]} {q.p.pid}")
         q.p.send_signal(senal)
@@ -423,7 +425,7 @@ def tc026():
         c.check(f"{senal.name}: ningún trabajo queda vivo", not restos, restos)
         c.check(f"{senal.name}: ambos quedan INTERRUPTED con motivo de cierre",
                 all(t["estado"] == "Interrumpido" and t.get("motivo_fin") == "cierre de Q-umplidor"
-                    for t in d.values()))
+                    for t in d.values()), {i: (t["estado"], t.get("motivo_fin")) for i, t in d.items()})
     return c
 
 
@@ -431,20 +433,23 @@ def tc027():
     c = Caso("TC-027", "Saturación de la cola con el límite lleno", "RF-25, RF-05, RNF-29",
              {"Q_LIMITE_CONCURRENCIA": "1", "Q_CAPACIDAD_COLA": "2", "Q_GRACIA_SIGTERM": "1"})
     q = QUmplidor(c.id, c.tmp, c.env)
-    for comando in ["sleep 30 &", "sleep 30 &", "queue sleep 30", "queue sleep 30", "sleep 30 &"]:
-        q.cmd(comando, 0.2)
-    q.cmd("listar")
+    for _ in range(5):                 # 1 corre, 2 esperan, 2 se rechazan
+        q.cmd("queue sleep 30", 0.2)
+    q.cmd("queue")
     sin_restos(c, q)
     q.salir()
     c.guardar(q)
     d, s = q.datos(), q.salida()
     rechazos = s.count("cola llena (2/2 en espera), trabajo rechazado")
+    eventos = [json.loads(x) for x in (c.tmp / "data" / "events.jsonl").read_text().splitlines() if x.strip()]
+    rechazados = [e for e in eventos if e["event"] == "JOB_REJECTED"
+                  and "cola llena" in str(e.get("details", {}).get("motivo", ""))]
     c.check("Los dos envíos extra se rechazan explícitamente", rechazos == 2, rechazos)
-    c.check("Un rechazo no anuncia antes que 'se envía a la cola'",
-            s.count("se envía a la cola") == 1)
-    c.check("Los rechazados no se registran ni consumen ID", sorted(d) == [1, 2, 3])
-    c.check("Al salir, los aceptados quedan en estado final",
-            all(t["estado"] in ("Interrumpido", "En cola", "Terminado") for t in d.values()))
+    c.check("Cada rechazo queda en la bitácora como JOB_REJECTED", len(rechazados) == 2, len(rechazados))
+    c.check("Los rechazados no se registran ni consumen ID", sorted(d) == [1, 2, 3], sorted(d))
+    c.check("Al salir, los aceptados quedan en estado final o en cola para retomarse",
+            all(t["estado"] in ("Interrumpido", "En cola") for t in d.values()),
+            {i: t["estado"] for i, t in d.items()})
     return c
 
 

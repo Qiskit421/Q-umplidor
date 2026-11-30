@@ -56,7 +56,7 @@ Salida esperada (resumida):
 CONSTRUCCIÓN: OK
 ```
 
-`./construir.sh --completo` es el **único comando documentado** que corre todas las pruebas automatizadas que funcionan hoy (RNF-20).
+`bash validar.sh` corre **todas** las pruebas automatizadas y deja el resultado PASS/FAIL de cada caso (RNF-20; ver la sección 6 y el [plan de verificación](../../verif/verification-plan/plan-de-verificacion.md)). `./construir.sh --completo` corre una parte: construcción, Avance 01 y red.
 
 Termina con código de salida `0` si todo pasó y `1` si algo falló, así que se puede usar en otros scripts: `./construir.sh && python3 src/servidor.py`.
 
@@ -99,12 +99,14 @@ Los datos se guardan en `data/` dentro del repositorio (`trabajos.json`, `events
 
 | Qué | Comando | Estado |
 |---|---|---|
+| **Validación final (todo)** | `bash validar.sh [suite ...]` | Funciona: 56 casos y resumen en `verif/results/FINAL-<fecha>/` |
 | Construcción completa | `./construir.sh --completo` | Funciona |
-| Unitarias | `python3 -m unittest discover -s verif/test-cases -v` | Funciona (17 pruebas) |
+| Unitarias | `python3 -m unittest discover -s verif/test-cases -v` | Funciona (79 pruebas) |
 | Red, TC-028 a TC-037 | `python3 verif/scripts/prueba_red.py [TC-0XX]` | Funciona |
 | Avance 01, CP-001 a CP-008 | `python3 verif/scripts/test_avance1_completo.py` | Funciona (8/8) |
-| Cola, TC-005 y TC-016 | `bash verif/scripts/prueba_cola.sh` | **Desactualizado:** desde el PR #155, `cancelar <id>` ya no ve los trabajos de la cola (ahora es `queue cancelar <id>`) y TC-005 da FAIL. Está fuera de `construir.sh` hasta que se actualice. |
-| Avance 02, TC-020 a TC-027 | `python3 verif/scripts/prueba_avance02_ruy.py` | **Desactualizado:** TC-020 se detiene con `KeyError`. Fuera de `construir.sh` hasta que se actualice. |
+| Cola, TC-005 y TC-016 | `bash verif/scripts/prueba_cola.sh` | Funciona: actualizado a `queue cancelar` y con datos temporales (ya no borra `data/`) |
+| Avance 02, TC-020 a TC-027 | `python3 verif/scripts/prueba_avance02_ruy.py [TC-0XX]` | Funciona: reescrito con `queue` |
+| Protocolo, múltiples clientes y acceso, TC-038 a TC-055 | `python3 verif/scripts/prueba_protocolo_acceso.py [TC-0XX]` | Funciona (puerto 5100) |
 
 ## 7. Problemas comunes
 

@@ -1,0 +1,43 @@
+{
+  "siguiente_id": 3,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 300",
+      "inicio": 1796012577.8309412,
+      "fin": 1796012578.6419568,
+      "estado": "Falló (código -9)",
+      "codigo": -9,
+      "es_cola": true,
+      "segundos_solicitados": 300,
+      "momento_encolado": 1796012577.8289373,
+      "argumentos_cola": "sleep 300",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 940,
+        "inicio_proceso": 37259,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 301",
+      "inicio": 1796012578.0305126,
+      "fin": 1796012578.64298,
+      "estado": "Falló (código -15)",
+      "codigo": -15,
+      "es_cola": true,
+      "segundos_solicitados": 301,
+      "momento_encolado": 1796012578.0290608,
+      "argumentos_cola": "sleep 301",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 942,
+        "inicio_proceso": 37279,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    }
+  ]
+}

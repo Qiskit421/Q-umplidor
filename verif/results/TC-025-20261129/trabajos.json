@@ -1,0 +1,81 @@
+{
+  "siguiente_id": 5,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 600",
+      "inicio": 1796012580.5748143,
+      "fin": 1796012582.2788572,
+      "estado": "Interrumpido",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 600,
+      "momento_encolado": 1796012580.5728288,
+      "argumentos_cola": "sleep 600",
+      "motivo_fin": "recuperación: proceso huérfano detenido",
+      "senal_final": "SIGTERM",
+      "huella": {
+        "pid": 954,
+        "inicio_proceso": 37533,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "inicio": 1796012580.7746928,
+      "fin": 1796012583.3416681,
+      "estado": "Interrumpido",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1796012580.7732973,
+      "argumentos_cola": "python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'",
+      "motivo_fin": "recuperación: proceso huérfano detenido",
+      "senal_final": "SIGKILL",
+      "huella": {
+        "pid": 956,
+        "inicio_proceso": 37553,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 3,
+      "comando": "sleep 601; echo fin",
+      "inicio": 1796012580.9740562,
+      "fin": 1796012583.3921976,
+      "estado": "Interrumpido",
+      "codigo": null,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1796012580.9733462,
+      "argumentos_cola": "sleep 601; echo fin",
+      "motivo_fin": "recuperación: proceso huérfano detenido",
+      "senal_final": "SIGTERM",
+      "huella": {
+        "pid": 958,
+        "inicio_proceso": 37573,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 4,
+      "comando": "echo recuperado",
+      "inicio": 1796012583.393238,
+      "fin": 1796012583.394798,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 0,
+      "momento_encolado": 1796012581.1740344,
+      "argumentos_cola": "echo recuperado",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 967,
+        "inicio_proceso": 37815,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    }
+  ]
+}

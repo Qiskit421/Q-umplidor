@@ -1,0 +1,100 @@
+{
+  "siguiente_id": 6,
+  "trabajos": [
+    {
+      "id": 1,
+      "comando": "sleep 2",
+      "inicio": 1796012554.095242,
+      "fin": 1796012556.1192894,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1796012554.0935135,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 762,
+        "inicio_proceso": 34885,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 2,
+      "comando": "sleep 2",
+      "inicio": 1796012554.1960974,
+      "fin": 1796012556.2236345,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1796012554.193996,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 764,
+        "inicio_proceso": 34895,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 3,
+      "comando": "sleep 2",
+      "inicio": 1796012556.1206696,
+      "fin": 1796012558.1426132,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1796012554.2943726,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 790,
+        "inicio_proceso": 35088,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 4,
+      "comando": "sleep 2",
+      "inicio": 1796012556.2246454,
+      "fin": 1796012558.2412682,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1796012554.395095,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 794,
+        "inicio_proceso": 35098,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    },
+    {
+      "id": 5,
+      "comando": "sleep 2",
+      "inicio": 1796012558.143755,
+      "fin": 1796012560.165813,
+      "estado": "Terminado",
+      "codigo": 0,
+      "es_cola": true,
+      "segundos_solicitados": 2,
+      "momento_encolado": 1796012554.495836,
+      "argumentos_cola": "sleep 2",
+      "motivo_fin": null,
+      "senal_final": null,
+      "huella": {
+        "pid": 830,
+        "inicio_proceso": 35290,
+        "boot_id": "99e2a5d5-4538-4763-963b-ee6ebb7368e8"
+      }
+    }
+  ]
+}

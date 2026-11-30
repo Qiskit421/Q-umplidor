@@ -1,0 +1,23 @@
+Protocolo q-umplidor 1.0; servidores de prueba en el puerto 5100
+
+[PASS] TC-038 Saludo con protocolo y versión: saludo={'protocolo': 'q-umplidor', 'version': '1.0', 'servidor': 'RuyPc'}
+[PASS] TC-039 Versión compatible (otra MENOR): cliente 1.7 -> {'ok': True, 'version': '1.0', 'servidor': 'RuyPc'}; luego 'limite' respondió: True
+[PASS] TC-040 Versión incompatible (otra MAYOR): respuesta=VERSION_INCOMPATIBLE, cerrada=True, ACCESS_DENIED=1, sesiones abiertas=0
+[PASS] TC-041 Versión ausente o mal escrita: None->VERSION_INCOMPATIBLE; 'uno'->VERSION_INCOMPATIBLE; '1'->VERSION_INCOMPATIBLE; 1.0->VERSION_INCOMPATIBLE
+[PASS] TC-042 Clave incorrecta con códigos e intentos: intentos restantes 2, 1; tercero=DEMASIADOS_INTENTOS; cerrada=True; clave en bitácora=False
+[PASS] TC-043 Respuesta grande recortada: mensaje de 1020 KiB (máximo 1024), recortada=True, la conexión sigue=True
+[PASS] TC-044 Sesión completa con cliente.py: código 0; Clave de acceso de RuyPc: Conectado a Q-umplidor en RuyPc (127.0.0.1), protocolo 1.0. | Servidor de red ............. es
+[PASS] TC-045 cliente.py muestra el motivo del rechazo: El servidor cerró la conexión: servidor ocupado: ya hay 1 clientes conectados. Intente más tarde.
+[PASS] TC-046 Cinco clientes a la vez: 25 trabajos de 5 clientes a la vez, IDs únicos=True, sin respuesta=0, respuestas cruzadas=0, cola compartida=True
+[PASS] TC-047 Límite de clientes y lugar liberado: 4.º cliente -> MAX_CLIENTES; tras salir uno, entra otro=True; ACCESS_DENIED MAX_CLIENTES=1
+[PASS] TC-048 Cliente lento no bloquea a los demás: respuesta más lenta del tercer cliente: 0 ms (otro a medio mensaje y otro en sleep 4)
+[PASS] TC-049 Caída abrupta de un cliente: servidor vivo=True, Traceback=False, el otro cliente sigue y ve el trabajo=True
+[PASS] TC-050 Por defecto solo localhost: TCP en ['127.0.0.1'], UDP 5001 en ['127.0.0.1']; conexión a 172.27.176.193:5100 rechazada=True
+[PASS] TC-051 IP fuera de las redes permitidas: saludo=IP_NO_PERMITIDA: acceso denegado: su dirección no está autorizada. ; ACCESS_DENIED ip=127.0.0.1
+[PASS] TC-052 Red pública impide arrancar: 8.8.8.0/24 -> código 1; 0.0.0.0/0 -> código 1; 127.0.0.1/32,1.1.1.1 -> código 1
+[PASS] TC-053 Interfaz pública impide arrancar: 8.8.8.8 -> código 1; 100.128.0.1 -> código 1
+[PASS] TC-054 VPN y LAN privadas aceptadas: arrancó con 100.64.0.0/10,192.168.0.0/16,10.8.0.0/24,127.0.0.1/32; localhost sigue entrando=True
+[PASS] TC-055 Filtro por red desde la IP de LAN: desde 172.27.176.193 sin autorizar -> IP_NO_PERMITIDA; con Q_REDES_PERMITIDAS=172.27.176.0/24 y Q_INTERFAZ=172.27.176.193 -> entra; localhost ya no llega=True
+
+Resultado: PASS (18/18 PASS)
+Evidencia: verif/results/TC-038-055-20261129/

@@ -1,0 +1,39 @@
+Verificando: src/main.py
+
+--- Salida completa capturada (evidencia) ---
+Q-umplidor> ID: [1]
+Q-umplidor> ID: [2]
+Q-umplidor> ID   ESTADO               TIEMPO   COMANDO
+1    En ejecución         0      s sleep 3 &
+2    En ejecución         0      s sleep 1 &
+Q-umplidor> [1] sleep 3 & -> En ejecución (0s)
+Q-umplidor> ID   ESTADO               TIEMPO   COMANDO
+1    En ejecución         1      s sleep 3 &
+2    En ejecución         0      s sleep 1 &
+Q-umplidor> Trabajo [1] cancelado
+Q-umplidor> codigo: el trabajo [1] terminó con código de salida 143
+Q-umplidor> comando_invalido_de_prueba: comando no reconocido
+Q-umplidor> ID   ESTADO               TIEMPO   COMANDO
+1    Cancelado            1      s sleep 3 &
+2    Terminado            1      s sleep 1 &
+Q-umplidor> codigo: el trabajo [2] terminó con código de salida 0
+Q-umplidor> ID   ESTADO               TIEMPO   COMANDO
+1    Cancelado            1      s sleep 3 &
+2    Terminado            1      s sleep 1 &
+Q-umplidor> 
+
+--- Fin de la salida ---
+
+[PASS] 1. Enviar un trabajo — 'sleep 3 &' fue aceptado y devolvió un ID
+[PASS] 2. Obtener un identificador único — dos trabajos recibieron IDs distintos y consecutivos (1 y 2)
+[PASS] 3. Ejecutarlo como un proceso separado — 'sleep 3 &' devolvió el control en 0.30s (no bloqueó la consola)
+[PASS] 4. Consultar el estado — 'estado 1' devolvió un estado reconocible
+[PASS] 5. Listar trabajos — 'listar' mostró ambos trabajos con encabezado y estado
+[PASS] 6. Solicitar su cancelación
+[PASS] 7. Obtener su código de salida — 'codigo 2' informó el código de salida final (0)
+[PASS] 8. Manejar comandos inválidos sin terminar el servicio — el comando inválido se reportó como error controlado y el servicio siguió respondiendo después
+
+=== Resumen ===
+PASS: 8/8
+FAIL: 0/8
+NO IMPLEMENTADO: 0/8

@@ -1,0 +1,8 @@
+PASS  Sin procesos zombi hijos de Q-umplidor (al terminar)
+PASS  Q-umplidor no deja archivos de data/ abiertos (al terminar)
+PASS  Los dos envíos extra se rechazan explícitamente  [2]
+PASS  Cada rechazo queda en la bitácora como JOB_REJECTED  [2]
+PASS  Los rechazados no se registran ni consumen ID  [[1, 2, 3]]
+PASS  Al salir, los aceptados quedan en estado final o en cola para retomarse  [{1: 'Interrumpido', 2: 'En cola', 3: 'En cola'}]
+
+RESULTADO TC-027: PASS

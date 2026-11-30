@@ -1,0 +1,11 @@
+>>> queue sleep 600
+ID: [1] agregado a la cola
+>>> queue python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+ID: [2] agregado a la cola
+### kill -TERM 972
+
+>>> queue sleep 600
+ID: [1] agregado a la cola
+>>> queue python3 -c 'import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(600)'
+ID: [2] agregado a la cola
+### kill -HUP 982

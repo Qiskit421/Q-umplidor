@@ -1,0 +1,18 @@
+>>> queue sleep 30
+ID: [1] agregado a la cola
+>>> queue sleep 30
+ID: [2] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue sleep 30
+ID: [3] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue sleep 30
+queue: cola llena (2/2 en espera), trabajo rechazado. Intenta de nuevo cuando avance la cola.
+>>> queue sleep 30
+queue: cola llena (2/2 en espera), trabajo rechazado. Intenta de nuevo cuando avance la cola.
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     RUNNING      data/salidas/cola-1.out                        28s restantes        sleep 30
+2     QUEUED       data/salidas/cola-2.out                                             sleep 30
+3     QUEUED       data/salidas/cola-3.out                                             sleep 30
+

@@ -1,0 +1,32 @@
+Servidor de prueba en /tmp/q-umplidor-red-nwzlvwkj (Q_INACTIVIDAD=3)
+
+[PASS] TC-028 Mensaje normal: 'Límite de concurrencia: 2 (ocupados ahora: 0)\n'
+[PASS] TC-029 Mensaje fragmentado byte a byte: 22 envíos de 1 byte -> una respuesta completa
+[PASS] TC-030 Dos mensajes en un solo envío: dos respuestas separadas, en orden
+[PASS] TC-031 JSON inválido: 'error: petición no válida (el mensaje no es JSON válido)\n'
+[PASS] TC-032 Mensaje que no es UTF-8: 'error: petición no válida (el mensaje no está en UTF-8)\n'
+[PASS] TC-033 Mensaje demasiado grande: cortó la conexión tras 832 KB; aviso={"codigo": "MENSAJE_GRANDE", "error": "mensaje dem
+[PASS] TC-034 Desconexión a mitad de un comando: servidor vivo y el trabajo aparece en queue
+[PASS] TC-035 Desconexión a mitad de un mensaje: nada se ejecutó del mensaje partido
+[PASS] TC-036 Cliente inactivo: cerrada a los 3.0 s (Q_INACTIVIDAD=3); aviso={"codigo": "INACTIVIDAD", "error": "desconectado p
+[PASS] TC-037 Reinicio con clientes conectados: el cliente detectó el cierre y el servidor reabrió el puerto de inmediato
+
+Servidor vivo al terminar: sí
+Traceback en la pantalla del servidor: no
+Eventos de conexión en la bitácora: 28
+  127.0.0.1:46788: el cliente cerró la conexión
+  127.0.0.1:46794: el cliente cerró la conexión
+  127.0.0.1:46810: el cliente cerró la conexión
+  127.0.0.1:46824: el cliente cerró la conexión
+  127.0.0.1:46836: el cliente cerró la conexión
+  127.0.0.1:46840: mensaje demasiado grande: más de 65536 bytes sin fin de mensaje
+  127.0.0.1:46850: el cliente cerró la conexión
+  127.0.0.1:46858: el cliente cerró la conexión
+  127.0.0.1:46872: el cliente cerró la conexión
+  127.0.0.1:46876: el cliente cerró la conexión a mitad de un mensaje (26 bytes descartados)
+  127.0.0.1:46878: el cliente cerró la conexión
+  127.0.0.1:46880: inactividad (3 s sin mensajes)
+  127.0.0.1:34358: el servicio se cerró
+  127.0.0.1:34368: el servicio se cerró
+
+Resultado: PASS

@@ -1,0 +1,21 @@
+
+== 1. Python
+   OK  Python 3.14 (se necesita 3.10 o más nuevo)
+
+== 2. Dependencias
+   OK  solo biblioteca estándar de Python (ADR-0001); no hay nada que instalar
+
+== 3. Compilación con advertencias como errores
+   OK  src/, verif/scripts/ y verif/test-cases/ compilan sin advertencias
+
+== 4. Análisis estático (pyflakes)
+   OMITIDO  pyflakes no está instalado (opcional: sudo apt install pyflakes3)
+
+== 5. Pruebas unitarias
+   OK  bitácora y protocolo
+
+CONSTRUCCIÓN: OK
+----------------------------------------------------------------------
+Ran 79 tests in 0.024s
+
+OK

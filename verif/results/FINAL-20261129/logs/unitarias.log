@@ -1,0 +1,87 @@
+test_publica_se_rechaza (test_alcance_red.TestInterfaz.test_publica_se_rechaza) ... ok
+test_texto_invalido_o_ipv6_se_rechaza (test_alcance_red.TestInterfaz.test_texto_invalido_o_ipv6_se_rechaza) ... ok
+test_validas (test_alcance_red.TestInterfaz.test_validas) ... ok
+test_ipv4_no_coincide_con_red_ipv6 (test_alcance_red.TestRedesAutorizables.test_ipv4_no_coincide_con_red_ipv6) ... ok
+test_localhost_y_privadas (test_alcance_red.TestRedesAutorizables.test_localhost_y_privadas) ... ok
+test_publicas_o_que_incluyen_internet (test_alcance_red.TestRedesAutorizables.test_publicas_o_que_incluyen_internet) ... ok
+test_q_redes_permitidas_acepta_vpn (test_alcance_red.TestRedesAutorizables.test_q_redes_permitidas_acepta_vpn) ... ok
+test_q_redes_permitidas_rechaza_publica (test_alcance_red.TestRedesAutorizables.test_q_redes_permitidas_rechaza_publica) ... ok
+test_vpn_rango_compartido (test_alcance_red.TestRedesAutorizables.test_vpn_rango_compartido) ... ok
+test_consultas_no_crean_trabajos (test_cierre.PruebasCierreControlado.test_consultas_no_crean_trabajos) ... ok
+test_ejecutar_crea_un_trabajo (test_cierre.PruebasCierreControlado.test_ejecutar_crea_un_trabajo) ... ok
+test_limpiar_y_cancelar_siguen_permitidos (test_cierre.PruebasCierreControlado.test_limpiar_y_cancelar_siguen_permitidos) ... ok
+test_queue_con_comando_crea_un_trabajo (test_cierre.PruebasCierreControlado.test_queue_con_comando_crea_un_trabajo) ... ok
+test_sleep_en_primer_plano_no_crea_un_trabajo (test_cierre.PruebasCierreControlado.test_sleep_en_primer_plano_no_crea_un_trabajo) ... ok
+test_sleep_en_segundo_plano_crea_un_trabajo (test_cierre.PruebasCierreControlado.test_sleep_en_segundo_plano_crea_un_trabajo) ... ok
+test_solicitud_vacia (test_cierre.PruebasCierreControlado.test_solicitud_vacia) ... ok
+test_crea_el_directorio_si_no_existe (test_configuracion.PruebasDirectorioDeDatos.test_crea_el_directorio_si_no_existe) ... ok
+test_la_variable_cambia_el_directorio (test_configuracion.PruebasDirectorioDeDatos.test_la_variable_cambia_el_directorio) ... ok
+test_no_deja_archivos_de_prueba (test_configuracion.PruebasDirectorioDeDatos.test_no_deja_archivos_de_prueba) ... ok
+test_sin_variable_usa_el_predeterminado (test_configuracion.PruebasDirectorioDeDatos.test_sin_variable_usa_el_predeterminado) ... ok
+test_un_archivo_no_sirve_como_directorio (test_configuracion.PruebasDirectorioDeDatos.test_un_archivo_no_sirve_como_directorio) ... ok
+test_variable_vacia_usa_el_predeterminado (test_configuracion.PruebasDirectorioDeDatos.test_variable_vacia_usa_el_predeterminado) ... ok
+test_config_por_defecto_solo_localhost (test_control_acceso.PruebasAccesoPorRed.test_config_por_defecto_solo_localhost) ... ok
+test_config_rechaza_red_publica (test_control_acceso.PruebasAccesoPorRed.test_config_rechaza_red_publica) ... ok
+test_ip_dentro_de_red_permitida (test_control_acceso.PruebasAccesoPorRed.test_ip_dentro_de_red_permitida) ... ok
+test_ip_fuera_de_la_lista (test_control_acceso.PruebasAccesoPorRed.test_ip_fuera_de_la_lista) ... ok
+test_ip_malformada (test_control_acceso.PruebasAccesoPorRed.test_ip_malformada) ... ok
+test_ipv4_mapeada_en_ipv6 (test_control_acceso.PruebasAccesoPorRed.test_ipv4_mapeada_en_ipv6) ... ok
+test_access_denied_no_se_mezcla_con_eventos_de_trabajos (test_event_log.TestEventLog.test_access_denied_no_se_mezcla_con_eventos_de_trabajos) ... ok
+test_access_denied_persiste_tras_reiniciar (test_event_log.TestEventLog.test_access_denied_persiste_tras_reiniciar) ... ok
+test_access_denied_se_registra_con_ip_y_motivo (test_event_log.TestEventLog.test_access_denied_se_registra_con_ip_y_motivo) ... ok
+test_filter_by_job (test_event_log.TestEventLog.test_filter_by_job) ... ok
+test_ignores_corrupt_line (test_event_log.TestEventLog.test_ignores_corrupt_line) ... ok
+test_persists_and_continues_sequence (test_event_log.TestEventLog.test_persists_and_continues_sequence) ... ok
+test_records_events_in_order (test_event_log.TestEventLog.test_records_events_in_order) ... ok
+test_thread_safety (test_event_log.TestEventLog.test_thread_safety) ... ok
+test_acepta_fin_de_linea_de_windows (test_protocolo.TestProtocolo.test_acepta_fin_de_linea_de_windows) ... ok
+test_caracter_utf8_partido_entre_dos_envios (test_protocolo.TestProtocolo.test_caracter_utf8_partido_entre_dos_envios) ... ok
+test_cierre_a_mitad_de_mensaje (test_protocolo.TestProtocolo.test_cierre_a_mitad_de_mensaje) ... ok
+test_cierre_limpio (test_protocolo.TestProtocolo.test_cierre_limpio) ... ok
+test_debe_ser_objeto (test_protocolo.TestProtocolo.test_debe_ser_objeto) ... ok
+test_demasiado_grande_con_fin (test_protocolo.TestProtocolo.test_demasiado_grande_con_fin) ... ok
+test_demasiado_grande_sin_fin (test_protocolo.TestProtocolo.test_demasiado_grande_sin_fin) ... ok
+test_dos_mensajes_pegados (test_protocolo.TestProtocolo.test_dos_mensajes_pegados) ... ok
+test_ida_y_vuelta (test_protocolo.TestProtocolo.test_ida_y_vuelta) ... ok
+test_json_invalido_no_rompe_el_siguiente (test_protocolo.TestProtocolo.test_json_invalido_no_rompe_el_siguiente) ... ok
+test_mensaje_partido_en_varios_envios (test_protocolo.TestProtocolo.test_mensaje_partido_en_varios_envios) ... ok
+test_utf8_invalido (test_protocolo.TestProtocolo.test_utf8_invalido) ... ok
+test_codigos_son_distintos (test_protocolo_version.TestMensajes.test_codigos_son_distintos) ... ok
+test_error_con_cierre_y_extra (test_protocolo_version.TestMensajes.test_error_con_cierre_y_extra) ... ok
+test_error_sin_cierre (test_protocolo_version.TestMensajes.test_error_sin_cierre) ... ok
+test_respuesta_cabe_aunque_supere_la_peticion (test_protocolo_version.TestMensajes.test_respuesta_cabe_aunque_supere_la_peticion) ... ok
+test_saludo_dice_protocolo_y_version (test_protocolo_version.TestMensajes.test_saludo_dice_protocolo_y_version) ... ok
+test_no_parte_un_caracter_utf8 (test_protocolo_version.TestRecorte.test_no_parte_un_caracter_utf8) ... ok
+test_respuesta_recortada_viaja_completa (test_protocolo_version.TestRecorte.test_respuesta_recortada_viaja_completa)
+Una respuesta del tamaño máximo pasa por un lector de respuestas. ... ok
+test_salida_corta_no_se_toca (test_protocolo_version.TestRecorte.test_salida_corta_no_se_toca) ... ok
+test_salida_larga_se_recorta_con_aviso (test_protocolo_version.TestRecorte.test_salida_larga_se_recorta_con_aviso) ... ok
+test_leer_version_rechaza_formatos_invalidos (test_protocolo_version.TestVersion.test_leer_version_rechaza_formatos_invalidos) ... ok
+test_misma_mayor_es_compatible (test_protocolo_version.TestVersion.test_misma_mayor_es_compatible) ... ok
+test_otra_mayor_no_es_compatible (test_protocolo_version.TestVersion.test_otra_mayor_no_es_compatible) ... ok
+test_version_actual_tiene_forma_mayor_menor (test_protocolo_version.TestVersion.test_version_actual_tiene_forma_mayor_menor) ... ok
+test_version_ausente_o_mal_escrita_no_es_compatible (test_protocolo_version.TestVersion.test_version_ausente_o_mal_escrita_no_es_compatible) ... ok
+test_eventos_normales_no_son_errores (test_salud.PruebasResumenDeSalud.test_eventos_normales_no_son_errores) ... ok
+test_formato_de_duracion (test_salud.PruebasResumenDeSalud.test_formato_de_duracion) ... ok
+test_muestra_el_servicio_activo (test_salud.PruebasResumenDeSalud.test_muestra_el_servicio_activo) ... ok
+test_muestra_la_red_solo_si_existe (test_salud.PruebasResumenDeSalud.test_muestra_la_red_solo_si_existe) ... ok
+test_muestra_trabajos_en_ejecucion_y_en_cola (test_salud.PruebasResumenDeSalud.test_muestra_trabajos_en_ejecucion_y_en_cola) ... ok
+test_rechazos_y_accesos_denegados_son_errores (test_salud.PruebasResumenDeSalud.test_rechazos_y_accesos_denegados_son_errores) ... ok
+test_sin_errores (test_salud.PruebasResumenDeSalud.test_sin_errores) ... ok
+test_solo_muestra_los_ultimos_errores (test_salud.PruebasResumenDeSalud.test_solo_muestra_los_ultimos_errores) ... ok
+test_trabajo_fallido_es_error_y_terminado_no (test_salud.PruebasResumenDeSalud.test_trabajo_fallido_es_error_y_terminado_no) ... ok
+test_caracter_nulo_se_rechaza (test_validacion.PruebasValidacionSolicitudes.test_caracter_nulo_se_rechaza) ... ok
+test_comando_normal_es_valido (test_validacion.PruebasValidacionSolicitudes.test_comando_normal_es_valido) ... ok
+test_justo_en_el_limite_es_valida (test_validacion.PruebasValidacionSolicitudes.test_justo_en_el_limite_es_valida) ... ok
+test_salto_de_linea_dentro_del_comando_se_rechaza (test_validacion.PruebasValidacionSolicitudes.test_salto_de_linea_dentro_del_comando_se_rechaza) ... ok
+test_solicitud_vacia (test_validacion.PruebasValidacionSolicitudes.test_solicitud_vacia) ... ok
+test_solo_espacios (test_validacion.PruebasValidacionSolicitudes.test_solo_espacios) ... ok
+test_tabulador_es_valido (test_validacion.PruebasValidacionSolicitudes.test_tabulador_es_valido) ... ok
+test_un_caracter_sobre_el_limite_se_rechaza (test_validacion.PruebasValidacionSolicitudes.test_un_caracter_sobre_el_limite_se_rechaza) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 0.024s
+
+OK
+
+[validar] 79 pruebas unitarias

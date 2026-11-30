@@ -1,0 +1,11 @@
+>>> queue sleep 300
+ID: [1] agregado a la cola
+>>> queue sleep 301
+ID: [2] agregado a la cola
+### kill -KILL 940  (trabajo 1, desde otra terminal)
+### kill -TERM 942  (trabajo 2, desde otra terminal)
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     FAILED       data/salidas/cola-1.out              -1        0.81s ejecución      sleep 300
+2     FAILED       data/salidas/cola-2.out              -1        0.61s ejecución      sleep 301
+

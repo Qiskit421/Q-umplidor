@@ -1,0 +1,37 @@
+>>> limite
+Límite de concurrencia: 2 (ocupados ahora: 0)
+>>> queue sleep 2
+ID: [1] agregado a la cola
+>>> queue sleep 2
+ID: [2] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue sleep 2
+ID: [3] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue sleep 2
+ID: [4] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue sleep 2
+ID: [5] agregado a la cola
+aviso: ya hay un trabajo activo con el mismo comando ([1])
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     RUNNING      data/salidas/cola-1.out                        1s restantes         sleep 2
+2     RUNNING      data/salidas/cola-2.out                        1s restantes         sleep 2
+3     QUEUED       data/salidas/cola-3.out                                             sleep 2
+4     QUEUED       data/salidas/cola-4.out                                             sleep 2
+5     QUEUED       data/salidas/cola-5.out                                             sleep 2
+>>> queue
+ID    Estado       Salida                               E-Level   Tiempo               Comando
+1     SUCCEEDED    data/salidas/cola-1.out              0         2.02s ejecución      sleep 2
+2     SUCCEEDED    data/salidas/cola-2.out              0         2.03s ejecución      sleep 2
+3     SUCCEEDED    data/salidas/cola-3.out              0         2.02s ejecución      sleep 2
+4     SUCCEEDED    data/salidas/cola-4.out              0         2.02s ejecución      sleep 2
+5     SUCCEEDED    data/salidas/cola-5.out              0         2.02s ejecución      sleep 2
+>>> limite 3
+Límite de concurrencia: 2 -> 3
+>>> limite 0
+limite: el límite debe ser un entero mayor o igual a 1
+>>> limite x
+limite: el límite debe ser un entero mayor o igual a 1
+
