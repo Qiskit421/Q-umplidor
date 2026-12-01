@@ -234,3 +234,13 @@ Cada entrada responde seis cosas, como pide el estándar del cliente (doc. 04): 
   - En TCP, si el servidor cierra con datos sin leer, se manda un RST que puede borrar el último aviso. Por eso conviene que el servidor hable primero.
   - Un rango que Python no marca como privado (RFC 6598) no es lo mismo que "público".
 
+
+## IA-020 — Change Request CR-001 y análisis de impacto
+
+- **Integrante:** Oscar Aguilera
+- **Objetivo:** entregar el Change Request con su análisis de impacto (doc. 06, Hito 3; issue #78). El cliente no emitió ningún cambio, así que el equipo documentó el cambio de comportamiento más grande después de la línea base: el servidor de red pasó de escuchar en `0.0.0.0` sin filtro a estar cerrado por defecto (PR #165 y PR #167).
+- **Resultado recibido:** `CR-001.md` con motivo, antes y después, requisitos y ADR afectados, componentes, impacto en pruebas y documentación, esfuerzo, riesgos, alternativas, decisión y lecciones; índice en `docs/change-requests/README.md`.
+- **Revisión realizada:** cada dato se sacó del historial de git (commits, fechas, autores, archivos) y de los docs. 02 y 03 (texto de cada requisito). Se corrieron `./construir.sh --completo` y `bash validar.sh` sobre `84e54ba`: 56 PASS, 0 FAIL.
+- **Cambios aplicados (deficiencia encontrada):** (1) la primera versión atribuía todo el cambio al PR #165. Al revisar el historial se vio que el PR #167 (Ruy) corrigió tres defectos del cambio (rango de VPN rechazado, `Q_INTERFAZ` pública aceptada, tope de clientes fijo) y agregó ADR-0012 y ADR-0013. Se separó lo de cada PR y se agregó la tabla de defectos encontrados después. (2) Se quitó `cliente.py` de los componentes, porque su cambio es del protocolo 1.0 y no de este CR. (3) Se aclara que el análisis se escribió después de implementar el cambio, y que el CR lo propuso el equipo, no el cliente.
+- **Prueba agregada:** ninguna nueva. El CR referencia TC-036, TC-037, TC-047 y TC-050 a TC-055 y la validación final.
+- **Aprendizaje:** un cambio que "solo cumple un requisito" también puede romper pruebas y el uso de otros. Hacer el análisis antes habría evitado dos PR y dos días con pruebas fallando.
